@@ -107,13 +107,52 @@ Which phases cover which requirements. Populated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| _(to be filled by roadmapper)_ | — | Pending |
+| STD-01 | Phase 1 | Pending |
+| STD-02 | Phase 1 | Pending |
+| STD-03 | Phase 1 | Pending |
+| STD-04 | Phase 1 | Pending |
+| EVID-01 | Phase 2 | Pending |
+| EVID-02 | Phase 2 | Pending |
+| EVID-03 | Phase 2 | Pending |
+| EVID-04 | Phase 2 | Pending |
+| EVID-05 | Phase 2 | Pending |
+| EVID-06 | Phase 2 | Pending |
+| EVID-07 | Phase 2 | Pending |
+| EVID-08 | Phase 2 | Pending |
+| EVID-09 | Phase 2 | Pending |
+| EVID-10 | Phase 2 | Pending |
+| SCOR-03 | Phase 3 | Pending |
+| QUAL-03 | Phase 3 | Pending |
+| RAG-01 | Phase 4 | Pending |
+| RAG-02 | Phase 4 | Pending |
+| RAG-03 | Phase 4 | Pending |
+| RAG-04 | Phase 4 | Pending |
+| ASMT-04 | Phase 4 | Pending |
+| ASMT-06 | Phase 4 | Pending |
+| QUAL-04 | Phase 4 | Pending |
+| ASMT-01 | Phase 5 | Pending |
+| ASMT-02 | Phase 5 | Pending |
+| ASMT-03 | Phase 5 | Pending |
+| ASMT-05 | Phase 5 | Pending |
+| SCOR-01 | Phase 6 | Pending |
+| SCOR-02 | Phase 6 | Pending |
+| SCOR-04 | Phase 6 | Pending |
+| SCOR-05 | Phase 6 | Pending |
+| QUAL-01 | Phase 7 | Pending |
+| QUAL-02 | Phase 7 | Pending |
+| RPT-01 | Phase 7 | Pending |
+| RPT-02 | Phase 7 | Pending |
+| RPT-03 | Phase 7 | Pending |
+| RPT-04 | Phase 7 | Pending |
+| APP-02 | Phase 8 | Pending |
+| APP-01 | Phase 9 | Pending |
+| APP-03 | Phase 9 | Pending |
 
 **Coverage:**
 - v1 requirements: 36 total
-- Mapped to phases: 0 (pending roadmap)
-- Unmapped: 36 ⚠️
+- Mapped to phases: 36 ✓
+- Unmapped: 0
 
 ---
 *Requirements defined: 2026-06-05*
-*Last updated: 2026-06-05 after initial definition*
+*Last updated: 2026-06-05 after roadmap creation (traceability populated)*
