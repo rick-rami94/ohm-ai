@@ -1,40 +1,650 @@
-# NIST CSF 2.0 — catalog subcategories (SKELETON FIXTURE subset).
-# NIST works are US public-domain, so CSF subcategory text MAY be stored. Full 106-id
-# catalog (de-withdrawn from the NIST JSON endpoint) lands in Plan 01-02.
+# NIST CSF 2.0 — full control catalog (106 subcategories), authored in Plan 01-02.
 #
-# Every `control_id` below MUST be in data/reference/csf_2_0_allowlist.json — the
-# load-time gate (D-10) rejects any CSF id outside the allow-list. All IDs here are
-# genuine, current (non-withdrawn) CSF 2.0 subcategories.
-framework: "CSF"
-edition: "CSF 2.0"
+# Source: NIST CSF 2.0 machine-readable JSON endpoint
+#   https://csrc.nist.gov/extensions/nudp/services/json/csf/elements
+# De-withdrawn (the 79 withdrawn CSF 1.1 phantoms with a `withdraw_reason` child are
+# excluded) via scripts/build_csf_allowlist.py -> exactly 106 clean subcategories:
+#   GOVERN 31, IDENTIFY 21, PROTECT 22, DETECT 11, RESPOND 13, RECOVER 8.
+#
+# NIST works are US public-domain (RESEARCH §Copyright-Safe Boundary), so the verbatim
+# CSF subcategory `rubric` text below MAY be stored. Every `control_id` is gated against
+# data/reference/csf_2_0_allowlist.json at build time (D-10) — zero withdrawn 1.1 ids.
+framework: CSF
+edition: CSF 2.0
 requirements:
-  - control_id: "GV.OC-01"
-    function: "GOVERN"
-    category: "GV.OC"
-    part: "Organizational Context"
-    cross_refs: []
-    rubric: "The organizational mission is understood and informs cybersecurity risk management."
-  - control_id: "ID.AM-01"
-    function: "IDENTIFY"
-    category: "ID.AM"
-    part: "Asset Management"
-    cross_refs: []
-    rubric: "Inventories of hardware managed by the organization are maintained."
-  - control_id: "ID.RA-01"
-    function: "IDENTIFY"
-    category: "ID.RA"
-    part: "Risk Assessment"
-    cross_refs: []
-    rubric: "Vulnerabilities in assets are identified, validated, and recorded."
-  - control_id: "PR.AA-01"
-    function: "PROTECT"
-    category: "PR.AA"
-    part: "Identity Management, Authentication, and Access Control"
-    cross_refs: []
-    rubric: "Identities and credentials for authorized users, services, and hardware are managed by the organization."
-  - control_id: "PR.DS-01"
-    function: "PROTECT"
-    category: "PR.DS"
-    part: "Data Security"
-    cross_refs: []
-    rubric: "The confidentiality, integrity, and availability of data-at-rest are protected."
+- control_id: GV.OC-01
+  function: GOVERN
+  category: GV.OC
+  part: Organizational Context
+  cross_refs: []
+  rubric: The organizational mission is understood and informs cybersecurity risk management
+- control_id: GV.OC-02
+  function: GOVERN
+  category: GV.OC
+  part: Organizational Context
+  cross_refs: []
+  rubric: Internal and external stakeholders are understood, and their needs and expectations regarding cybersecurity risk management are understood and considered
+- control_id: GV.OC-03
+  function: GOVERN
+  category: GV.OC
+  part: Organizational Context
+  cross_refs: []
+  rubric: Legal, regulatory, and contractual requirements regarding cybersecurity - including privacy and civil liberties obligations - are understood and managed
+- control_id: GV.OC-04
+  function: GOVERN
+  category: GV.OC
+  part: Organizational Context
+  cross_refs: []
+  rubric: Critical objectives, capabilities, and services that external stakeholders depend on or expect from the organization are understood and communicated
+- control_id: GV.OC-05
+  function: GOVERN
+  category: GV.OC
+  part: Organizational Context
+  cross_refs: []
+  rubric: Outcomes, capabilities, and services that the organization depends on are understood and communicated
+- control_id: GV.RM-01
+  function: GOVERN
+  category: GV.RM
+  part: Risk Management Strategy
+  cross_refs: []
+  rubric: Risk management objectives are established and agreed to by organizational stakeholders
+- control_id: GV.RM-02
+  function: GOVERN
+  category: GV.RM
+  part: Risk Management Strategy
+  cross_refs: []
+  rubric: Risk appetite and risk tolerance statements are established, communicated, and maintained
+- control_id: GV.RM-03
+  function: GOVERN
+  category: GV.RM
+  part: Risk Management Strategy
+  cross_refs: []
+  rubric: Cybersecurity risk management activities and outcomes are included in enterprise risk management processes
+- control_id: GV.RM-04
+  function: GOVERN
+  category: GV.RM
+  part: Risk Management Strategy
+  cross_refs: []
+  rubric: Strategic direction that describes appropriate risk response options is established and communicated
+- control_id: GV.RM-05
+  function: GOVERN
+  category: GV.RM
+  part: Risk Management Strategy
+  cross_refs: []
+  rubric: Lines of communication across the organization are established for cybersecurity risks, including risks from suppliers and other third parties
+- control_id: GV.RM-06
+  function: GOVERN
+  category: GV.RM
+  part: Risk Management Strategy
+  cross_refs: []
+  rubric: A standardized method for calculating, documenting, categorizing, and prioritizing cybersecurity risks is established and communicated
+- control_id: GV.RM-07
+  function: GOVERN
+  category: GV.RM
+  part: Risk Management Strategy
+  cross_refs: []
+  rubric: Strategic opportunities (i.e., positive risks) are characterized and are included in organizational cybersecurity risk discussions
+- control_id: GV.RR-01
+  function: GOVERN
+  category: GV.RR
+  part: Roles, Responsibilities, and Authorities
+  cross_refs: []
+  rubric: Organizational leadership is responsible and accountable for cybersecurity risk and fosters a culture that is risk-aware, ethical, and continually improving
+- control_id: GV.RR-02
+  function: GOVERN
+  category: GV.RR
+  part: Roles, Responsibilities, and Authorities
+  cross_refs: []
+  rubric: Roles, responsibilities, and authorities related to cybersecurity risk management are established, communicated, understood, and enforced
+- control_id: GV.RR-03
+  function: GOVERN
+  category: GV.RR
+  part: Roles, Responsibilities, and Authorities
+  cross_refs: []
+  rubric: Adequate resources are allocated commensurate with the cybersecurity risk strategy, roles, responsibilities, and policies
+- control_id: GV.RR-04
+  function: GOVERN
+  category: GV.RR
+  part: Roles, Responsibilities, and Authorities
+  cross_refs: []
+  rubric: Cybersecurity is included in human resources practices
+- control_id: GV.PO-01
+  function: GOVERN
+  category: GV.PO
+  part: Policy
+  cross_refs: []
+  rubric: Policy for managing cybersecurity risks is established based on organizational context, cybersecurity strategy, and priorities and is communicated and enforced
+- control_id: GV.PO-02
+  function: GOVERN
+  category: GV.PO
+  part: Policy
+  cross_refs: []
+  rubric: Policy for managing cybersecurity risks is reviewed, updated, communicated, and enforced to reflect changes in requirements, threats, technology, and organizational mission
+- control_id: GV.OV-01
+  function: GOVERN
+  category: GV.OV
+  part: Oversight
+  cross_refs: []
+  rubric: Cybersecurity risk management strategy outcomes are reviewed to inform and adjust strategy and direction
+- control_id: GV.OV-02
+  function: GOVERN
+  category: GV.OV
+  part: Oversight
+  cross_refs: []
+  rubric: The cybersecurity risk management strategy is reviewed and adjusted to ensure coverage of organizational requirements and risks
+- control_id: GV.OV-03
+  function: GOVERN
+  category: GV.OV
+  part: Oversight
+  cross_refs: []
+  rubric: Organizational cybersecurity risk management performance is evaluated and reviewed for adjustments needed
+- control_id: GV.SC-01
+  function: GOVERN
+  category: GV.SC
+  part: Cybersecurity Supply Chain Risk Management
+  cross_refs: []
+  rubric: A cybersecurity supply chain risk management program, strategy, objectives, policies, and processes are established and agreed to by organizational stakeholders
+- control_id: GV.SC-02
+  function: GOVERN
+  category: GV.SC
+  part: Cybersecurity Supply Chain Risk Management
+  cross_refs: []
+  rubric: Cybersecurity roles and responsibilities for suppliers, customers, and partners are established, communicated, and coordinated internally and externally
+- control_id: GV.SC-03
+  function: GOVERN
+  category: GV.SC
+  part: Cybersecurity Supply Chain Risk Management
+  cross_refs: []
+  rubric: Cybersecurity supply chain risk management is integrated into cybersecurity and enterprise risk management, risk assessment, and improvement processes
+- control_id: GV.SC-04
+  function: GOVERN
+  category: GV.SC
+  part: Cybersecurity Supply Chain Risk Management
+  cross_refs: []
+  rubric: Suppliers are known and prioritized by criticality
+- control_id: GV.SC-05
+  function: GOVERN
+  category: GV.SC
+  part: Cybersecurity Supply Chain Risk Management
+  cross_refs: []
+  rubric: Requirements to address cybersecurity risks in supply chains are established, prioritized, and integrated into contracts and other types of agreements with suppliers and other relevant third parties
+- control_id: GV.SC-06
+  function: GOVERN
+  category: GV.SC
+  part: Cybersecurity Supply Chain Risk Management
+  cross_refs: []
+  rubric: Planning and due diligence are performed to reduce risks before entering into formal supplier or other third-party relationships
+- control_id: GV.SC-07
+  function: GOVERN
+  category: GV.SC
+  part: Cybersecurity Supply Chain Risk Management
+  cross_refs: []
+  rubric: The risks posed by a supplier, their products and services, and other third parties are understood, recorded, prioritized, assessed, responded to, and monitored over the course of the relationship
+- control_id: GV.SC-08
+  function: GOVERN
+  category: GV.SC
+  part: Cybersecurity Supply Chain Risk Management
+  cross_refs: []
+  rubric: Relevant suppliers and other third parties are included in incident planning, response, and recovery activities
+- control_id: GV.SC-09
+  function: GOVERN
+  category: GV.SC
+  part: Cybersecurity Supply Chain Risk Management
+  cross_refs: []
+  rubric: Supply chain security practices are integrated into cybersecurity and enterprise risk management programs, and their performance is monitored throughout the technology product and service life cycle
+- control_id: GV.SC-10
+  function: GOVERN
+  category: GV.SC
+  part: Cybersecurity Supply Chain Risk Management
+  cross_refs: []
+  rubric: Cybersecurity supply chain risk management plans include provisions for activities that occur after the conclusion of a partnership or service agreement
+- control_id: ID.AM-01
+  function: IDENTIFY
+  category: ID.AM
+  part: Asset Management
+  cross_refs: []
+  rubric: Inventories of hardware managed by the organization are maintained
+- control_id: ID.AM-02
+  function: IDENTIFY
+  category: ID.AM
+  part: Asset Management
+  cross_refs: []
+  rubric: Inventories of software, services, and systems managed by the organization are maintained
+- control_id: ID.AM-03
+  function: IDENTIFY
+  category: ID.AM
+  part: Asset Management
+  cross_refs: []
+  rubric: Representations of the organization's authorized network communication and internal and external network data flows are maintained
+- control_id: ID.AM-04
+  function: IDENTIFY
+  category: ID.AM
+  part: Asset Management
+  cross_refs: []
+  rubric: Inventories of services provided by suppliers are maintained
+- control_id: ID.AM-05
+  function: IDENTIFY
+  category: ID.AM
+  part: Asset Management
+  cross_refs: []
+  rubric: Assets are prioritized based on classification, criticality, resources, and impact on the mission
+- control_id: ID.AM-07
+  function: IDENTIFY
+  category: ID.AM
+  part: Asset Management
+  cross_refs: []
+  rubric: Inventories of data and corresponding metadata for designated data types are maintained
+- control_id: ID.AM-08
+  function: IDENTIFY
+  category: ID.AM
+  part: Asset Management
+  cross_refs: []
+  rubric: Systems, hardware, software, services, and data are managed throughout their life cycles
+- control_id: ID.RA-01
+  function: IDENTIFY
+  category: ID.RA
+  part: Risk Assessment
+  cross_refs: []
+  rubric: Vulnerabilities in assets are identified, validated, and recorded
+- control_id: ID.RA-02
+  function: IDENTIFY
+  category: ID.RA
+  part: Risk Assessment
+  cross_refs: []
+  rubric: Cyber threat intelligence is received from information sharing forums and sources
+- control_id: ID.RA-03
+  function: IDENTIFY
+  category: ID.RA
+  part: Risk Assessment
+  cross_refs: []
+  rubric: Internal and external threats to the organization are identified and recorded
+- control_id: ID.RA-04
+  function: IDENTIFY
+  category: ID.RA
+  part: Risk Assessment
+  cross_refs: []
+  rubric: Potential impacts and likelihoods of threats exploiting vulnerabilities are identified and recorded
+- control_id: ID.RA-05
+  function: IDENTIFY
+  category: ID.RA
+  part: Risk Assessment
+  cross_refs: []
+  rubric: Threats, vulnerabilities, likelihoods, and impacts are used to understand inherent risk and inform risk response prioritization
+- control_id: ID.RA-06
+  function: IDENTIFY
+  category: ID.RA
+  part: Risk Assessment
+  cross_refs: []
+  rubric: Risk responses are chosen, prioritized, planned, tracked, and communicated
+- control_id: ID.RA-07
+  function: IDENTIFY
+  category: ID.RA
+  part: Risk Assessment
+  cross_refs: []
+  rubric: Changes and exceptions are managed, assessed for risk impact, recorded, and tracked
+- control_id: ID.RA-08
+  function: IDENTIFY
+  category: ID.RA
+  part: Risk Assessment
+  cross_refs: []
+  rubric: Processes for receiving, analyzing, and responding to vulnerability disclosures are established
+- control_id: ID.RA-09
+  function: IDENTIFY
+  category: ID.RA
+  part: Risk Assessment
+  cross_refs: []
+  rubric: The authenticity and integrity of hardware and software are assessed prior to acquisition and use
+- control_id: ID.RA-10
+  function: IDENTIFY
+  category: ID.RA
+  part: Risk Assessment
+  cross_refs: []
+  rubric: Critical suppliers are assessed prior to acquisition
+- control_id: ID.IM-01
+  function: IDENTIFY
+  category: ID.IM
+  part: Improvement
+  cross_refs: []
+  rubric: Improvements are identified from evaluations
+- control_id: ID.IM-02
+  function: IDENTIFY
+  category: ID.IM
+  part: Improvement
+  cross_refs: []
+  rubric: Improvements are identified from security tests and exercises, including those done in coordination with suppliers and relevant third parties
+- control_id: ID.IM-03
+  function: IDENTIFY
+  category: ID.IM
+  part: Improvement
+  cross_refs: []
+  rubric: Improvements are identified from execution of operational processes, procedures, and activities
+- control_id: ID.IM-04
+  function: IDENTIFY
+  category: ID.IM
+  part: Improvement
+  cross_refs: []
+  rubric: Incident response plans and other cybersecurity plans that affect operations are established, communicated, maintained, and improved
+- control_id: PR.AA-01
+  function: PROTECT
+  category: PR.AA
+  part: Identity Management, Authentication, and Access Control
+  cross_refs: []
+  rubric: Identities and credentials for authorized users, services, and hardware are managed by the organization
+- control_id: PR.AA-02
+  function: PROTECT
+  category: PR.AA
+  part: Identity Management, Authentication, and Access Control
+  cross_refs: []
+  rubric: Identities are proofed and bound to credentials based on the context of interactions
+- control_id: PR.AA-03
+  function: PROTECT
+  category: PR.AA
+  part: Identity Management, Authentication, and Access Control
+  cross_refs: []
+  rubric: Users, services, and hardware are authenticated
+- control_id: PR.AA-04
+  function: PROTECT
+  category: PR.AA
+  part: Identity Management, Authentication, and Access Control
+  cross_refs: []
+  rubric: Identity assertions are protected, conveyed, and verified
+- control_id: PR.AA-05
+  function: PROTECT
+  category: PR.AA
+  part: Identity Management, Authentication, and Access Control
+  cross_refs: []
+  rubric: Access permissions, entitlements, and authorizations are defined in a policy, managed, enforced, and reviewed, and incorporate the principles of least privilege and separation of duties
+- control_id: PR.AA-06
+  function: PROTECT
+  category: PR.AA
+  part: Identity Management, Authentication, and Access Control
+  cross_refs: []
+  rubric: Physical access to assets is managed, monitored, and enforced commensurate with risk
+- control_id: PR.AT-01
+  function: PROTECT
+  category: PR.AT
+  part: Awareness and Training
+  cross_refs: []
+  rubric: Personnel are provided with awareness and training so that they possess the knowledge and skills to perform general tasks with cybersecurity risks in mind
+- control_id: PR.AT-02
+  function: PROTECT
+  category: PR.AT
+  part: Awareness and Training
+  cross_refs: []
+  rubric: Individuals in specialized roles are provided with awareness and training so that they possess the knowledge and skills to perform relevant tasks with cybersecurity risks in mind
+- control_id: PR.DS-01
+  function: PROTECT
+  category: PR.DS
+  part: Data Security
+  cross_refs: []
+  rubric: The confidentiality, integrity, and availability of data-at-rest are protected
+- control_id: PR.DS-02
+  function: PROTECT
+  category: PR.DS
+  part: Data Security
+  cross_refs: []
+  rubric: The confidentiality, integrity, and availability of data-in-transit are protected
+- control_id: PR.DS-10
+  function: PROTECT
+  category: PR.DS
+  part: Data Security
+  cross_refs: []
+  rubric: The confidentiality, integrity, and availability of data-in-use are protected
+- control_id: PR.DS-11
+  function: PROTECT
+  category: PR.DS
+  part: Data Security
+  cross_refs: []
+  rubric: Backups of data are created, protected, maintained, and tested
+- control_id: PR.PS-01
+  function: PROTECT
+  category: PR.PS
+  part: Platform Security
+  cross_refs: []
+  rubric: Configuration management practices are established and applied
+- control_id: PR.PS-02
+  function: PROTECT
+  category: PR.PS
+  part: Platform Security
+  cross_refs: []
+  rubric: Software is maintained, replaced, and removed commensurate with risk
+- control_id: PR.PS-03
+  function: PROTECT
+  category: PR.PS
+  part: Platform Security
+  cross_refs: []
+  rubric: Hardware is maintained, replaced, and removed commensurate with risk
+- control_id: PR.PS-04
+  function: PROTECT
+  category: PR.PS
+  part: Platform Security
+  cross_refs: []
+  rubric: Log records are generated and made available for continuous monitoring
+- control_id: PR.PS-05
+  function: PROTECT
+  category: PR.PS
+  part: Platform Security
+  cross_refs: []
+  rubric: Installation and execution of unauthorized software are prevented
+- control_id: PR.PS-06
+  function: PROTECT
+  category: PR.PS
+  part: Platform Security
+  cross_refs: []
+  rubric: Secure software development practices are integrated, and their performance is monitored throughout the software development life cycle
+- control_id: PR.IR-01
+  function: PROTECT
+  category: PR.IR
+  part: Technology Infrastructure Resilience
+  cross_refs: []
+  rubric: Networks and environments are protected from unauthorized logical access and usage
+- control_id: PR.IR-02
+  function: PROTECT
+  category: PR.IR
+  part: Technology Infrastructure Resilience
+  cross_refs: []
+  rubric: The organization's technology assets are protected from environmental threats
+- control_id: PR.IR-03
+  function: PROTECT
+  category: PR.IR
+  part: Technology Infrastructure Resilience
+  cross_refs: []
+  rubric: Mechanisms are implemented to achieve resilience requirements in normal and adverse situations
+- control_id: PR.IR-04
+  function: PROTECT
+  category: PR.IR
+  part: Technology Infrastructure Resilience
+  cross_refs: []
+  rubric: Adequate resource capacity to ensure availability is maintained
+- control_id: DE.CM-01
+  function: DETECT
+  category: DE.CM
+  part: Continuous Monitoring
+  cross_refs: []
+  rubric: Networks and network services are monitored to find potentially adverse events
+- control_id: DE.CM-02
+  function: DETECT
+  category: DE.CM
+  part: Continuous Monitoring
+  cross_refs: []
+  rubric: The physical environment is monitored to find potentially adverse events
+- control_id: DE.CM-03
+  function: DETECT
+  category: DE.CM
+  part: Continuous Monitoring
+  cross_refs: []
+  rubric: Personnel activity and technology usage are monitored to find potentially adverse events
+- control_id: DE.CM-06
+  function: DETECT
+  category: DE.CM
+  part: Continuous Monitoring
+  cross_refs: []
+  rubric: External service provider activities and services are monitored to find potentially adverse events
+- control_id: DE.CM-09
+  function: DETECT
+  category: DE.CM
+  part: Continuous Monitoring
+  cross_refs: []
+  rubric: Computing hardware and software, runtime environments, and their data are monitored to find potentially adverse events
+- control_id: DE.AE-02
+  function: DETECT
+  category: DE.AE
+  part: Adverse Event Analysis
+  cross_refs: []
+  rubric: Potentially adverse events are analyzed to better understand associated activities
+- control_id: DE.AE-03
+  function: DETECT
+  category: DE.AE
+  part: Adverse Event Analysis
+  cross_refs: []
+  rubric: Information is correlated from multiple sources
+- control_id: DE.AE-04
+  function: DETECT
+  category: DE.AE
+  part: Adverse Event Analysis
+  cross_refs: []
+  rubric: The estimated impact and scope of adverse events are understood
+- control_id: DE.AE-06
+  function: DETECT
+  category: DE.AE
+  part: Adverse Event Analysis
+  cross_refs: []
+  rubric: Information on adverse events is provided to authorized staff and tools
+- control_id: DE.AE-07
+  function: DETECT
+  category: DE.AE
+  part: Adverse Event Analysis
+  cross_refs: []
+  rubric: Cyber threat intelligence and other contextual information are integrated into the analysis
+- control_id: DE.AE-08
+  function: DETECT
+  category: DE.AE
+  part: Adverse Event Analysis
+  cross_refs: []
+  rubric: Incidents are declared when adverse events meet the defined incident criteria
+- control_id: RS.MA-01
+  function: RESPOND
+  category: RS.MA
+  part: Incident Management
+  cross_refs: []
+  rubric: The incident response plan is executed in coordination with relevant third parties once an incident is declared
+- control_id: RS.MA-02
+  function: RESPOND
+  category: RS.MA
+  part: Incident Management
+  cross_refs: []
+  rubric: Incident reports are triaged and validated
+- control_id: RS.MA-03
+  function: RESPOND
+  category: RS.MA
+  part: Incident Management
+  cross_refs: []
+  rubric: Incidents are categorized and prioritized
+- control_id: RS.MA-04
+  function: RESPOND
+  category: RS.MA
+  part: Incident Management
+  cross_refs: []
+  rubric: Incidents are escalated or elevated as needed
+- control_id: RS.MA-05
+  function: RESPOND
+  category: RS.MA
+  part: Incident Management
+  cross_refs: []
+  rubric: The criteria for initiating incident recovery are applied
+- control_id: RS.AN-03
+  function: RESPOND
+  category: RS.AN
+  part: Incident Analysis
+  cross_refs: []
+  rubric: Analysis is performed to establish what has taken place during an incident and the root cause of the incident
+- control_id: RS.AN-06
+  function: RESPOND
+  category: RS.AN
+  part: Incident Analysis
+  cross_refs: []
+  rubric: Actions performed during an investigation are recorded, and the records' integrity and provenance are preserved
+- control_id: RS.AN-07
+  function: RESPOND
+  category: RS.AN
+  part: Incident Analysis
+  cross_refs: []
+  rubric: Incident data and metadata are collected, and their integrity and provenance are preserved
+- control_id: RS.AN-08
+  function: RESPOND
+  category: RS.AN
+  part: Incident Analysis
+  cross_refs: []
+  rubric: An incident's magnitude is estimated and validated
+- control_id: RS.CO-02
+  function: RESPOND
+  category: RS.CO
+  part: Incident Response Reporting and Communication
+  cross_refs: []
+  rubric: Internal and external stakeholders are notified of incidents
+- control_id: RS.CO-03
+  function: RESPOND
+  category: RS.CO
+  part: Incident Response Reporting and Communication
+  cross_refs: []
+  rubric: Information is shared with designated internal and external stakeholders
+- control_id: RS.MI-01
+  function: RESPOND
+  category: RS.MI
+  part: Incident Mitigation
+  cross_refs: []
+  rubric: Incidents are contained
+- control_id: RS.MI-02
+  function: RESPOND
+  category: RS.MI
+  part: Incident Mitigation
+  cross_refs: []
+  rubric: Incidents are eradicated
+- control_id: RC.RP-01
+  function: RECOVER
+  category: RC.RP
+  part: Incident Recovery Plan Execution
+  cross_refs: []
+  rubric: The recovery portion of the incident response plan is executed once initiated from the incident response process
+- control_id: RC.RP-02
+  function: RECOVER
+  category: RC.RP
+  part: Incident Recovery Plan Execution
+  cross_refs: []
+  rubric: Recovery actions are selected, scoped, prioritized, and performed
+- control_id: RC.RP-03
+  function: RECOVER
+  category: RC.RP
+  part: Incident Recovery Plan Execution
+  cross_refs: []
+  rubric: The integrity of backups and other restoration assets is verified before using them for restoration
+- control_id: RC.RP-04
+  function: RECOVER
+  category: RC.RP
+  part: Incident Recovery Plan Execution
+  cross_refs: []
+  rubric: Critical mission functions and cybersecurity risk management are considered to establish post-incident operational norms
+- control_id: RC.RP-05
+  function: RECOVER
+  category: RC.RP
+  part: Incident Recovery Plan Execution
+  cross_refs: []
+  rubric: The integrity of restored assets is verified, systems and services are restored, and normal operating status is confirmed
+- control_id: RC.RP-06
+  function: RECOVER
+  category: RC.RP
+  part: Incident Recovery Plan Execution
+  cross_refs: []
+  rubric: The end of incident recovery is declared based on criteria, and incident-related documentation is completed
+- control_id: RC.CO-03
+  function: RECOVER
+  category: RC.CO
+  part: Incident Recovery Communication
+  cross_refs: []
+  rubric: Recovery activities and progress in restoring operational capabilities are communicated to designated internal and external stakeholders
+- control_id: RC.CO-04
+  function: RECOVER
+  category: RC.CO
+  part: Incident Recovery Communication
+  cross_refs: []
+  rubric: Public updates on incident recovery are shared using approved methods and messaging
