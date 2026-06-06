@@ -1,0 +1,6 @@
+native_id,native_framework,csf_id,relationship,rationale,source,original_target_version,bridged_from_1_1,csf_version
+SR 1.1,62443-3-3,PR.AA-01,equivalent,"Human user identification & authentication maps directly to CSF identity/authentication management.",OLIR,CSF 1.1,true,2.0
+SR 1.1,62443-3-3,PR.DS-01,related,"Authenticated access is a precondition for protecting data-at-rest confidentiality.",assessor-authored,CSF 2.0,false,2.0
+SR 1.2,62443-3-3,PR.AA-01,partial,"Software/device authentication partially maps to CSF identity & credential management.",OLIR,CSF 1.1,true,2.0
+ZCR 5,62443-3-2,ID.RA-01,equivalent,"Detailed zone/conduit risk assessment maps to CSF vulnerability identification & risk assessment.",assessor-authored,CSF 2.0,false,2.0
+SPE 1.1,62443-2-1,GV.OC-01,related,"Establishing a governed security program aligns with CSF organizational-context governance.",ISAGCA,CSF 2.0,false,2.0

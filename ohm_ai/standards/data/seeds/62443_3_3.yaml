@@ -1,0 +1,25 @@
+# IEC 62443-3-3:2013 — System Security Requirements (SR/RE).
+# SKELETON FIXTURE: a few representative SR records to prove the spine end-to-end.
+# Full SR/RE breadth + Rick's authored rubric lands in Plan 01-03.
+#
+# COPYRIGHT-SAFE (STD-02): `rubric` values below are freshly-authored PLACEHOLDER
+# paraphrase prose, NOT copied from IEC 62443. The repo ships ZERO verbatim 62443 text.
+# `control_id` / `part` / SL applicability are non-copyrightable structural facts.
+framework: "62443-3-3"
+edition: "62443-3-3:2013"
+requirements:
+  - control_id: "SR 1.1"
+    part: "FR1 Identification & Authentication Control"
+    sl_applicability: [1, 2, 3, 4]
+    cross_refs: ["SR 1.2"]
+    rubric: "PLACEHOLDER — Rick authors in Plan 03. Assess whether human users are uniquely identified and authenticated before access to the control system is granted."
+  - control_id: "SR 1.2"
+    part: "FR1 Identification & Authentication Control"
+    sl_applicability: [1, 2, 3, 4]
+    cross_refs: ["SR 1.1"]
+    rubric: "PLACEHOLDER — Rick authors in Plan 03. Assess whether software processes and devices are identified and authenticated where the security level requires it."
+  - control_id: "SR 2.1"
+    part: "FR2 Use Control"
+    sl_applicability: [1, 2, 3, 4]
+    cross_refs: []
+    rubric: "PLACEHOLDER — Rick authors in Plan 03. Assess whether access privileges are enforced according to assigned roles and least-privilege."
