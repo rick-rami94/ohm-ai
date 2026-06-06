@@ -1,0 +1,12 @@
+# IEC 62443-3-2:2020 — Zones & Conduits risk assessment workflow (ZCR 1-7).
+# SKELETON FIXTURE: one representative ZCR record. Full breadth lands in Plan 01-03.
+#
+# COPYRIGHT-SAFE (STD-02): `rubric` is freshly-authored PLACEHOLDER prose, NOT verbatim
+# 62443 text. ZCR identifiers + workflow-step facts are non-copyrightable structure.
+framework: "62443-3-2"
+edition: "62443-3-2:2020"
+requirements:
+  - control_id: "ZCR 5"
+    part: "Detailed cyber risk assessment (determine target SL / SL-T)"
+    cross_refs: ["ZCR 3"]
+    rubric: "PLACEHOLDER — Rick authors in Plan 03. Assess whether a detailed risk assessment was performed for each zone and conduit and a target security level was determined."

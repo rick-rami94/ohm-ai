@@ -1,0 +1,40 @@
+# NIST CSF 2.0 — catalog subcategories (SKELETON FIXTURE subset).
+# NIST works are US public-domain, so CSF subcategory text MAY be stored. Full 106-id
+# catalog (de-withdrawn from the NIST JSON endpoint) lands in Plan 01-02.
+#
+# Every `control_id` below MUST be in data/reference/csf_2_0_allowlist.json — the
+# load-time gate (D-10) rejects any CSF id outside the allow-list. All IDs here are
+# genuine, current (non-withdrawn) CSF 2.0 subcategories.
+framework: "CSF"
+edition: "CSF 2.0"
+requirements:
+  - control_id: "GV.OC-01"
+    function: "GOVERN"
+    category: "GV.OC"
+    part: "Organizational Context"
+    cross_refs: []
+    rubric: "The organizational mission is understood and informs cybersecurity risk management."
+  - control_id: "ID.AM-01"
+    function: "IDENTIFY"
+    category: "ID.AM"
+    part: "Asset Management"
+    cross_refs: []
+    rubric: "Inventories of hardware managed by the organization are maintained."
+  - control_id: "ID.RA-01"
+    function: "IDENTIFY"
+    category: "ID.RA"
+    part: "Risk Assessment"
+    cross_refs: []
+    rubric: "Vulnerabilities in assets are identified, validated, and recorded."
+  - control_id: "PR.AA-01"
+    function: "PROTECT"
+    category: "PR.AA"
+    part: "Identity Management, Authentication, and Access Control"
+    cross_refs: []
+    rubric: "Identities and credentials for authorized users, services, and hardware are managed by the organization."
+  - control_id: "PR.DS-01"
+    function: "PROTECT"
+    category: "PR.DS"
+    part: "Data Security"
+    cross_refs: []
+    rubric: "The confidentiality, integrity, and availability of data-at-rest are protected."

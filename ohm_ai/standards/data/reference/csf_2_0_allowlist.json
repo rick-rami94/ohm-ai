@@ -1,0 +1,16 @@
+{
+  "_provenance": "SKELETON FIXTURE allow-list (NOT the full 106). Contains only the CSF 2.0 subcategory IDs referenced by the Plan 01-01 fixture seeds, including a GOVERN (GV.*) id so the GOVERN-presence gate is exercised. The full 106-id de-withdrawn allow-list (filtered on `withdraw_reason` from the NIST CSF 2.0 JSON endpoint csrc.nist.gov/extensions/nudp/services/json/csf/elements) lands in Plan 01-02. All IDs below are genuine, current (non-withdrawn) CSF 2.0 subcategory identifiers — NIST works are US public domain.",
+  "csf_version": "2.0",
+  "source": "fixture subset of NIST CSF 2.0 (de-withdrawn)",
+  "ids": [
+    "GV.OC-01",
+    "GV.OV-01",
+    "ID.AM-01",
+    "ID.RA-01",
+    "PR.AA-01",
+    "PR.DS-01",
+    "DE.CM-01",
+    "RS.MA-01",
+    "RC.RP-01"
+  ]
+}
