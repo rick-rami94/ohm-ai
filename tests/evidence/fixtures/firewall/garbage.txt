@@ -1,0 +1,4 @@
+Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+This is not a firewall configuration of any recognizable dialect.
+12345 random words and numbers 67890
+no acls here, no policies, nothing parseable

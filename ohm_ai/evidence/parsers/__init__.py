@@ -1,14 +1,15 @@
 """Evidence-type parser slices (Wave-1).
 
-Each module here owns the parsing/normalization logic for one evidence type and
-self-registers its parser into ``ohm_ai.evidence.registry`` at import time, so the
+Each module/subpackage here owns the parsing/normalization logic for one evidence type
+and self-registers its parser into ``ohm_ai.evidence.registry`` at import time, so the
 ingest path discovers it without editing the frozen 02-01 core.
 
-Importing this package imports the slice modules for their registration side effects.
+Importing this package imports every slice for its registration side effect.
 """
 
 from __future__ import annotations
 
-from ohm_ai.evidence.parsers import assets as assets  # noqa: F401  (registration side effect)
+from ohm_ai.evidence.parsers import assets as assets  # noqa: F401  (registers "asset_inventory")
+from ohm_ai.evidence.parsers import firewall as firewall  # noqa: F401  (registers "firewall_config")
 
-__all__ = ["assets"]
+__all__ = ["assets", "firewall"]
