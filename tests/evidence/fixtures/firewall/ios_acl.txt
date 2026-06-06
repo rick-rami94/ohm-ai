@@ -1,0 +1,8 @@
+!
+ip access-list extended SCADA_INBOUND
+ permit tcp 10.10.0.0 0.0.0.255 host 10.20.0.5 eq 502
+ permit udp 10.10.0.0 0.0.0.255 host 10.20.0.6 eq 161
+ deny tcp any host 10.20.0.5 eq 23
+ permit ip 10.10.0.0 0.0.0.255 10.20.0.0 0.0.0.255
+ deny ip any any log
+!
