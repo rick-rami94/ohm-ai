@@ -51,7 +51,7 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. Network-diagram topology is extracted as a draft the assessor must confirm/correct before any zones/conduits analysis runs on it
   4. Assessor can review and correct normalized data (e.g., asset column mapping) before an assessment runs, and no agent ever reads a raw file
 **Plans**: 6 plans
-- [ ] 02-01-PLAN.md — Scaffold + keystone EvidenceItem model + engagement isolation + sha256 blobs + per-engagement SQLite + parser registry + ingest + EVID-10 review contract (EVID-01/09/10) [Wave 0]
+- [x] 02-01-PLAN.md — Scaffold + keystone EvidenceItem model + engagement isolation + sha256 blobs + per-engagement SQLite + parser registry + ingest + EVID-10 review contract (EVID-01/09/10) [Wave 0]
 - [ ] 02-02-PLAN.md — Asset inventory slice: pandas/openpyxl + column-mapping proposal/correction (EVID-02/10) [Wave 1]
 - [ ] 02-03-PLAN.md — Firewall/ACL IR slice: vendor-detect -> IOS/ASA/Junos adapters -> ordered FirewallRuleIR + implicit-deny; FortiGate/unknown fail loud (EVID-04) [Wave 1]
 - [ ] 02-04-PLAN.md — Vuln-scan slice: defusedxml Nessus (proven) + pluggable adapter stubs for Tenable.ot/Claroty/Dragos; XXE-safe; unknown schema fails loud (EVID-05) [Wave 1]
@@ -153,7 +153,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> 9
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Standards-as-Data + Crosswalk Foundation | 0/4 | Planned | - |
-| 2. Evidence Pipeline | 0/6 | Planned | - |
+| 2. Evidence Pipeline | 1/6 | In Progress|  |
 | 3. Traceability Data Model + Persistence | 0/TBD | Not started | - |
 | 4. Zones & Conduits Vertical Slice | 0/TBD | Not started | - |
 | 5. Remaining Domain Agents | 0/TBD | Not started | - |
