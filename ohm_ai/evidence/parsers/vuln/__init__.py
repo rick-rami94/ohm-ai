@@ -15,3 +15,5 @@ guessing, never a silent empty return.
 
 from __future__ import annotations
 
+# Importing dispatch triggers register_parser("vuln_scan", parse_vuln) at import time.
+from ohm_ai.evidence.parsers.vuln import dispatch as dispatch  # noqa: F401

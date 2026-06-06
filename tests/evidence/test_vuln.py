@@ -190,11 +190,13 @@ def test_vuln_parser_self_registers():
     import importlib
 
     from ohm_ai.evidence import registry
+    from ohm_ai.evidence.parsers.vuln import dispatch
 
     registry.clear_registry()
     assert not registry.is_registered("vuln_scan")
-    # importing the package self-registers vuln_scan -> parse_vuln
-    importlib.import_module("ohm_ai.evidence.parsers.vuln")
+    # (re-)importing the dispatch module self-registers vuln_scan -> parse_vuln.
+    # reload forces re-execution even if the module was imported earlier this session.
+    importlib.reload(dispatch)
     assert registry.is_registered("vuln_scan")
     parser = registry.get_parser("vuln_scan")
     items = parser(FIXTURES / "sample.nessus", ENGAGEMENT)
