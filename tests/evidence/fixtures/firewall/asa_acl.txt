@@ -1,0 +1,7 @@
+object network OBJ_HMI
+ host 10.20.0.10
+access-list OUTSIDE_IN extended permit tcp 10.10.0.0 255.255.255.0 host 10.20.0.10 eq 443
+access-list OUTSIDE_IN extended permit tcp 10.10.0.0 255.255.255.0 host 10.20.0.10 eq 502
+access-list OUTSIDE_IN extended deny tcp any host 10.20.0.10 eq 23
+access-list OUTSIDE_IN extended permit udp 10.10.0.0 255.255.255.0 host 10.20.0.11 eq 161
+access-list OUTSIDE_IN extended deny ip any any
