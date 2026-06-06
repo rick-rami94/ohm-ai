@@ -135,8 +135,9 @@ def test_confirm_topology_persists(tmp_engagement_root: Path):
 
 def test_require_confirmed_topology_ignores_non_topology_payloads():
     # Gate is a no-op for non-topology items (it only guards topology).
-    from ohm_ai.evidence.model import Asset, Provenance, SourceSpan
     from datetime import UTC, datetime
+
+    from ohm_ai.evidence.model import Asset, Provenance, SourceSpan
 
     item = EvidenceItem(
         id="a1",
