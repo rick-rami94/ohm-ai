@@ -16,7 +16,12 @@ dependencies = [
     "pydantic==2.13.4",
     "defusedxml==0.7.1",
     "python-dateutil==2.9.0.post0",
+    "pyyaml==6.0.3",
 ]
+
+[project.scripts]
+# Standards-as-data deterministic build (Phase 01). No network, no LLM at runtime.
+ohm-standards = "ohm_ai.standards.build:main"
 
 [project.optional-dependencies]
 # Heavy ML document parser for the EVID-03/06/07 document slice (Wave-1, not the keystone).
