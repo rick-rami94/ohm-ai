@@ -1,8 +1,8 @@
 ---
 phase: 1
 slug: standards-as-data-crosswalk-foundation
-status: draft
-nyquist_compliant: false
+status: planned
+nyquist_compliant: true
 wave_0_complete: false
 created: 2026-06-05
 ---
@@ -39,11 +39,11 @@ created: 2026-06-05
 
 | Req / Success Criterion | Plan | Wave | Behavior | Test Type | Automated Command | File Exists |
 |--------|------|------|----------|-----------|-------------------|-------------|
-| SC1 / STD-01 | TBD | TBD | Catalog query returns structured records for all 4 frameworks with stable IDs + edition metadata | unit | `uv run pytest tests/standards/test_catalog.py -x` | ❌ W0 |
-| SC2 / STD-02 | TBD | TBD | Built artifact + seeds contain zero verbatim 62443 text; `verbatim_source_ref` seam present/empty | unit | `uv run pytest tests/standards/test_catalog.py::test_no_verbatim_62443 -x` | ❌ W0 |
-| SC3 / STD-03, STD-04 | TBD | TBD | `to_csf()` / `to_62443()` deterministic, many-to-many, carry provenance (source, csf_version, bridge flag) | unit | `uv run pytest tests/standards/test_crosswalk.py -x` | ❌ W0 |
-| SC4 / D-10 | TBD | TBD | Every emitted CSF id ∈ 106-id allow-list; GOVERN present; zero withdrawn/1.1 ids; build fails on a planted stray id | unit | `uv run pytest tests/standards/test_allowlist_gate.py -x` | ❌ W0 |
-| D-08 | TBD | TBD | Two clean rebuilds from identical seeds produce content-identical SQLite | unit | `uv run pytest tests/standards/test_build_determinism.py -x` | ❌ W0 |
+| SC1 / STD-01 | 01-01, 01-03 | 1, 2 | Catalog query returns structured records for all 4 frameworks with stable IDs + edition metadata | unit | `uv run pytest tests/standards/test_catalog.py -x` | ❌ W0 |
+| SC2 / STD-02 | 01-01, 01-03 | 1, 2 | Built artifact + seeds contain zero verbatim 62443 text; `verbatim_source_ref` seam present/empty | unit | `uv run pytest tests/standards/test_catalog.py::test_no_verbatim_62443 -x` | ❌ W0 |
+| SC3 / STD-03, STD-04 | 01-01, 01-04 | 1, 3 | `to_csf()` / `to_62443()` deterministic, many-to-many, carry provenance (source, csf_version, bridge flag) | unit | `uv run pytest tests/standards/test_crosswalk.py -x` | ❌ W0 |
+| SC4 / D-10 | 01-01, 01-02 | 1, 2 | Every emitted CSF id ∈ 106-id allow-list; GOVERN present; zero withdrawn/1.1 ids; build fails on a planted stray id | unit | `uv run pytest tests/standards/test_allowlist_gate.py -x` | ❌ W0 |
+| D-08 | 01-01 | 1 | Two clean rebuilds from identical seeds produce content-identical SQLite | unit | `uv run pytest tests/standards/test_build_determinism.py -x` | ❌ W0 |
 
 *Status: ⬜ pending · ✅ green · ❌ red · ⚠️ flaky · Plan/Wave columns populated by the planner.*
 
@@ -80,6 +80,6 @@ created: 2026-06-05
 - [ ] Wave 0 covers all MISSING references
 - [ ] No watch-mode flags
 - [ ] Feedback latency < 15s
-- [ ] `nyquist_compliant: true` set in frontmatter
+- [x] `nyquist_compliant: true` set in frontmatter
 
-**Approval:** pending
+**Approval:** planned — Wave 0 test scaffolding lands in Plan 01-01 (all four test files + conftest); Plan/Wave columns populated.
