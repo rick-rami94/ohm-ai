@@ -1,0 +1,4 @@
+Device Name,IP Addr,Type,Vendor,Zone,Crit,Notes
+PLC-01,10.0.1.10,PLC,Siemens,Cell-A,High,primary line controller
+HMI-02,10.0.1.20,HMI,Rockwell,Cell-A,Medium,operator station
+SW-CORE,10.0.0.1,switch,Cisco,Core,High,core OT switch
