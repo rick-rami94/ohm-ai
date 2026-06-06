@@ -12,7 +12,9 @@ from __future__ import annotations
 from ohm_ai.evidence.parsers import assets as assets  # noqa: F401  (registers "asset_inventory")
 from ohm_ai.evidence.parsers import diagram as diagram  # noqa: F401  (registers "diagram")
 from ohm_ai.evidence.parsers import documents as documents  # noqa: F401  (registers "document")
-from ohm_ai.evidence.parsers import firewall as firewall  # noqa: F401  (registers "firewall_config")
+from ohm_ai.evidence.parsers import (
+    firewall as firewall,  # noqa: F401  (registers "firewall_config")
+)
 from ohm_ai.evidence.parsers import vuln as vuln  # noqa: F401  (registers "vuln_scan")
 
 __all__ = ["assets", "diagram", "documents", "firewall", "vuln"]
