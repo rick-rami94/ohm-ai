@@ -79,6 +79,7 @@ def _parse_requirements(seed_dir: Path) -> list[Requirement]:
                     function=rec.get("function"),
                     category=rec.get("category"),
                     maturity_level=rec.get("maturity_level"),
+                    sl_t=rec.get("sl_t"),
                     verbatim_source_ref=rec.get("verbatim_source_ref"),
                 )
             )

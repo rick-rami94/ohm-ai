@@ -64,6 +64,7 @@ class Requirement(SQLModel, table=True):
     function: str | None = Field(default=None)        # CSF: GOVERN/IDENTIFY/... (required for CSF)
     category: str | None = Field(default=None)        # CSF: category id (required for CSF)
     maturity_level: int | None = Field(default=None)  # -2-1: maturity level
+    sl_t: int | None = Field(default=None)            # -3-2: target security level (SL-T)
 
     # Phase-4 bring-your-own-licensed-copy seam (RESEARCH §Copyright-Safe Boundary).
     # Empty in Phase 1; present so Phase 4 needs no schema migration.
