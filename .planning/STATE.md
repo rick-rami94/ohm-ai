@@ -68,6 +68,8 @@ Recent decisions affecting current work:
 - [Roadmap]: UI built last (Phase 9) on a stable backend contract.
 - [01-01]: Standards-as-data Walking Skeleton spine built — deterministic seeds->SQLite build, GOVERN-aware CSF allow-list gate rejects withdrawn 1.1 ids (ID.GV-01/PR.AC-01), bidirectional crosswalk resolver, nullable verbatim_source_ref Phase-4 seam; 24 tests green on the fixture set. STD-01..04 spine established; full breadth (106-id allow-list, full 62443 skeleton + Rick rubric, bridged crosswalk) lands in Plans 01-02/03/04.
 - [01-01]: Relationship modeled as enum.StrEnum (not str+Enum) to satisfy project ruff UP042.
+- [01-02]: De-withdrawn 106-id CSF 2.0 allow-list vendored from the live NIST JSON (185 -> 79 withdrawn -> 106 clean; GV:31 ID:21 PR:22 DE:11 RS:13 RC:8, GOVERN present) via a one-time offline scripts/build_csf_allowlist.py; full 106-record CSF 2.0 catalog seed authored (public-domain NIST text); allow-list gate hardened to full SC4 strength (count==106, per-function, GOVERN, planted-withdrawn rejected, de-withdrawal-on-sample). 30 tests green. STD-01/STD-04 CSF breadth in place; 62443 skeleton+rubric (01-03) and bridged crosswalk (01-04) still pending.
+- [01-02]: list_by_framework matches framework OR edition so list_by_framework('CSF 2.0') resolves the 106-record catalog without breaking the Plan-01 list_by_framework('CSF') contract.
 
 ### Pending Todos
 
