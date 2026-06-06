@@ -1102,6 +1102,7 @@ dependencies = [
     { name = "pydantic" },
     { name = "pymupdf" },
     { name = "python-dateutil" },
+    { name = "pyyaml" },
     { name = "sqlmodel" },
 ]
 
@@ -1131,6 +1132,7 @@ requires-dist = [
     { name = "pydantic", specifier = "==2.13.4" },
     { name = "pymupdf", specifier = "==1.27.2.3" },
     { name = "python-dateutil", specifier = "==2.9.0.post0" },
+    { name = "pyyaml", specifier = "==6.0.3" },
     { name = "rapidocr-onnxruntime", marker = "extra == 'ocr'", specifier = "==1.4.4" },
     { name = "sqlmodel", specifier = "==0.0.38" },
 ]
