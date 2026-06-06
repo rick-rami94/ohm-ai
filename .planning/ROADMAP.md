@@ -34,7 +34,11 @@ Decimal phases appear between their surrounding integers in numeric order.
   2. The shipped artifact contains zero verbatim 62443 text; an assessor can point the tool at their own licensed 62443 copy as the verbatim-text source
   3. A deterministic crosswalk call (not an LLM) projects a native control ID onto its counterpart framework IDs, with per-row provenance (source, csf_version)
   4. Every emitted CSF subcategory ID validates against the official CSF 2.0 control list (GOVERN exists; no 1.1 phantom IDs)
-**Plans**: TBD
+**Plans**: 4 plans
+- [ ] 01-01-PLAN.md — Walking Skeleton: scaffold + models + deterministic seed->SQLite build + catalog query + bidirectional crosswalk resolver + CSF allow-list gate, proven end-to-end on a tiny fixture set (Wave 1)
+- [ ] 01-02-PLAN.md — Full CSF 2.0 catalog (106 subcategories) + de-withdrawn 106-id allow-list builder/snapshot + hardened allow-list gate (Wave 2)
+- [ ] 01-03-PLAN.md — 62443 ID-skeleton scaffolder + Rick's ID-confirm + authored rubric for -3-3/-3-2/-2-1 (zero verbatim) (Wave 2)
+- [ ] 01-04-PLAN.md — Full crosswalk: OLIR 1.1->2.0 bridge + ISAGCA cross-check + Rick-curated -3-2/-2-1 gaps + legal-read checkpoint (Wave 3)
 
 ### Phase 2: Evidence Pipeline
 **Goal**: Heterogeneous OT site evidence is ingested, parsed, and normalized into a common internal model that downstream agents read, with assessor confirmation gates where extraction is unreliable.
@@ -148,7 +152,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> 9
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Standards-as-Data + Crosswalk Foundation | 0/TBD | Not started | - |
+| 1. Standards-as-Data + Crosswalk Foundation | 0/4 | Planned | - |
 | 2. Evidence Pipeline | 0/6 | Planned | - |
 | 3. Traceability Data Model + Persistence | 0/TBD | Not started | - |
 | 4. Zones & Conduits Vertical Slice | 0/TBD | Not started | - |
