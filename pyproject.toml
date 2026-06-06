@@ -1,0 +1,66 @@
+[project]
+name = "ohm-ai"
+version = "0.1.0"
+description = "Local-first OT/ICS cybersecurity assessment tool — evidence pipeline core"
+requires-python = ">=3.14"
+# Deterministic core stack (the keystone evidence pipeline depends only on these).
+# All pinned to the versions verified in 02-RESEARCH Standard Stack. These all have
+# Python 3.14 / macOS x86_64 wheels (pymupdf abi3, pandas/lxml cp314, rest pure-Python).
+dependencies = [
+    "pymupdf==1.27.2.3",
+    "ciscoconfparse2==0.9.18",
+    "pandas==3.0.3",
+    "openpyxl==3.1.5",
+    "lxml==6.1.1",
+    "sqlmodel==0.0.38",
+    "pydantic==2.13.4",
+    "defusedxml==0.7.1",
+    "python-dateutil==2.9.0.post0",
+]
+
+[project.optional-dependencies]
+# Heavy ML document parser for the EVID-03/06/07 document slice (Wave-1, not the keystone).
+# docling pulls torch==2.12.0, which has NO wheel for Python 3.14 + macOS x86_64
+# (torch dropped Intel-Mac wheels). Kept optional so the deterministic core installs
+# everywhere; the document slice installs `ohm-ai[docs]` on a supported platform.
+docs = [
+    "docling==2.97.0",
+]
+# OCR engine for EVID-08 diagram label extraction (Wave-1 slice, not the keystone).
+# rapidocr-onnxruntime pulls onnxruntime, which has NO wheel for Python 3.14 + macOS
+# x86_64 (only cp310 mac-x86_64 wheels exist upstream). Kept optional so the core installs
+# everywhere; the OCR slice installs `ohm-ai[ocr]` on a supported platform, or falls back
+# to Tesseract (02-RESEARCH Environment Availability). Pinned to the verified version.
+ocr = [
+    "rapidocr-onnxruntime==1.4.4",
+]
+
+[dependency-groups]
+dev = [
+    "ruff",
+    "pytest",
+    "pytest-asyncio",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["ohm_ai"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py314"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S"]
+ignore = ["S101"]  # allow asserts (tests need them)
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106"]
