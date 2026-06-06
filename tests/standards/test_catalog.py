@@ -1,6 +1,7 @@
 """SC1 / STD-01 — catalog query returns structured records for all four frameworks.
 
-(The SC2 zero-verbatim test, ``test_no_verbatim_62443``, is added in Task 4.)
+Also SC2 / STD-02 — ``test_no_verbatim_62443`` structurally blocks verbatim 62443 text
+and asserts the ``verbatim_source_ref`` Phase-4 seam is present and empty.
 """
 
 from __future__ import annotations
@@ -10,6 +11,7 @@ from pathlib import Path
 import pytest
 
 from ohm_ai.standards.catalog import get_requirement, list_by_framework
+from ohm_ai.standards.models import Requirement
 
 ALL_FRAMEWORKS = ["62443-3-3", "62443-3-2", "62443-2-1", "CSF"]
 
@@ -54,3 +56,40 @@ def test_maturity_and_sl_fields_populated(catalog_db: Path) -> None:
     assert spe is not None and spe.maturity_level is not None   # -2-1 maturity
     sr = get_requirement("SR 1.1", db_path=catalog_db)
     assert sr is not None and sr.sl_applicability                # -3-3 SL applicability
+
+
+# --- SC2 / STD-02: zero verbatim 62443 text + verbatim_source_ref seam ---
+
+# Representative verbatim phrasing from the actual IEC 62443 standards. NONE of these
+# may appear in any 62443-framework rubric — the repo ships only Rick-authored paraphrase.
+VERBATIM_62443_DENYLIST = [
+    "The control system shall provide the capability to",  # canonical 62443-3-3 SR stem
+    "uniquely identify and authenticate all human users",
+    "Requirement Enhancement",
+    "establish and maintain an industrial automation and control system",
+]
+
+_62443_FRAMEWORKS = ["62443-3-3", "62443-3-2", "62443-2-1"]
+
+
+def test_no_verbatim_62443(catalog_db: Path) -> None:
+    for framework in _62443_FRAMEWORKS:
+        for r in list_by_framework(framework, db_path=catalog_db):
+            text = (r.rubric or "")
+            # 62443 rubric is freshly-authored placeholder (or empty), never verbatim.
+            for phrase in VERBATIM_62443_DENYLIST:
+                assert phrase.lower() not in text.lower(), (
+                    f"verbatim 62443 phrase found in {r.control_id}: {phrase!r}"
+                )
+            # Phase-1 fixtures carry the explicit PLACEHOLDER marker (or are empty).
+            assert text == "" or "PLACEHOLDER" in text, (
+                f"{r.control_id} rubric is neither empty nor marked PLACEHOLDER"
+            )
+
+
+def test_verbatim_source_ref_seam_present_and_empty(catalog_db: Path) -> None:
+    # The Phase-4 bring-your-own-licensed-copy seam exists on the model and is empty now.
+    assert "verbatim_source_ref" in Requirement.model_fields
+    for framework in _62443_FRAMEWORKS:
+        for r in list_by_framework(framework, db_path=catalog_db):
+            assert r.verbatim_source_ref is None
