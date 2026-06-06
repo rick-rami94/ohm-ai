@@ -1,0 +1,5 @@
+Insight Name,Severity,CVE ID,CVSS Score,IP Address,Port
+Modbus Write Allowed Without Authentication,Critical,CVE-2019-10952,9.8,10.20.0.30,502
+Hardcoded Cryptographic Key,High,CVE-2019-13533,7.4,10.20.0.31,80
+Telnet Service Enabled,Medium,,5.3,10.20.0.32,23
+Informational Banner Disclosure,Informational,,0.0,10.20.0.33,21
