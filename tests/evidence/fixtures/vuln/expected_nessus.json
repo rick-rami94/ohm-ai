@@ -1,0 +1,35 @@
+[
+  {
+    "kind": "vuln",
+    "plugin_id": "100001",
+    "name": "Critical SMB Remote Code Execution",
+    "severity": "critical",
+    "cve": ["CVE-2017-0143", "CVE-2017-0144"],
+    "cvss_base": 9.8,
+    "host_ip": "10.10.0.5",
+    "port": "445",
+    "source_tool": "nessus"
+  },
+  {
+    "kind": "vuln",
+    "plugin_id": "100002",
+    "name": "Medium TLS Configuration Weakness",
+    "severity": "medium",
+    "cve": [],
+    "cvss_base": 5.3,
+    "host_ip": "10.10.0.5",
+    "port": "0",
+    "source_tool": "nessus"
+  },
+  {
+    "kind": "vuln",
+    "plugin_id": "100003",
+    "name": "SNMP Service Detection",
+    "severity": "info",
+    "cve": [],
+    "cvss_base": null,
+    "host_ip": "10.10.0.6",
+    "port": "161",
+    "source_tool": "nessus"
+  }
+]
