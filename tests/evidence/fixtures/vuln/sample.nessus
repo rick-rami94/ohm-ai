@@ -1,0 +1,32 @@
+<?xml version="1.0" ?>
+<NessusClientData_v2>
+  <Report name="Sample OT Scan">
+    <ReportHost name="10.10.0.5">
+      <HostProperties>
+        <tag name="host-ip">10.10.0.5</tag>
+        <tag name="operating-system">Windows Server 2016</tag>
+      </HostProperties>
+      <ReportItem port="445" svc_name="cifs" protocol="tcp" severity="4" pluginID="100001" pluginName="Critical SMB Remote Code Execution">
+        <severity>4</severity>
+        <cvss_base_score>9.8</cvss_base_score>
+        <cve>CVE-2017-0143</cve>
+        <cve>CVE-2017-0144</cve>
+        <description>Critical SMB vulnerability.</description>
+      </ReportItem>
+      <ReportItem port="0" svc_name="general" protocol="tcp" severity="2" pluginID="100002" pluginName="Medium TLS Configuration Weakness">
+        <severity>2</severity>
+        <cvss_base_score>5.3</cvss_base_score>
+        <description>Weak TLS configuration detected.</description>
+      </ReportItem>
+    </ReportHost>
+    <ReportHost name="10.10.0.6">
+      <HostProperties>
+        <tag name="host-ip">10.10.0.6</tag>
+      </HostProperties>
+      <ReportItem port="161" svc_name="snmp" protocol="udp" severity="0" pluginID="100003" pluginName="SNMP Service Detection">
+        <severity>0</severity>
+        <description>Informational SNMP detection.</description>
+      </ReportItem>
+    </ReportHost>
+  </Report>
+</NessusClientData_v2>
