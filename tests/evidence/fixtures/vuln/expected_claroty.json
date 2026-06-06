@@ -1,0 +1,46 @@
+[
+  {
+    "kind": "vuln",
+    "plugin_id": null,
+    "name": "Modbus Write Allowed Without Authentication",
+    "severity": "critical",
+    "cve": ["CVE-2019-10952"],
+    "cvss_base": 9.8,
+    "host_ip": "10.20.0.30",
+    "port": "502",
+    "source_tool": "claroty"
+  },
+  {
+    "kind": "vuln",
+    "plugin_id": null,
+    "name": "Hardcoded Cryptographic Key",
+    "severity": "high",
+    "cve": ["CVE-2019-13533"],
+    "cvss_base": 7.4,
+    "host_ip": "10.20.0.31",
+    "port": "80",
+    "source_tool": "claroty"
+  },
+  {
+    "kind": "vuln",
+    "plugin_id": null,
+    "name": "Telnet Service Enabled",
+    "severity": "medium",
+    "cve": [],
+    "cvss_base": 5.3,
+    "host_ip": "10.20.0.32",
+    "port": "23",
+    "source_tool": "claroty"
+  },
+  {
+    "kind": "vuln",
+    "plugin_id": null,
+    "name": "Informational Banner Disclosure",
+    "severity": "info",
+    "cve": [],
+    "cvss_base": 0.0,
+    "host_ip": "10.20.0.33",
+    "port": "21",
+    "source_tool": "claroty"
+  }
+]

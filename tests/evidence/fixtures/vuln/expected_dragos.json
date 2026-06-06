@@ -1,0 +1,35 @@
+[
+  {
+    "kind": "vuln",
+    "plugin_id": null,
+    "name": "Unauthenticated Remote Code Execution in Engineering Workstation",
+    "severity": "critical",
+    "cve": ["CVE-2022-1161"],
+    "cvss_base": 10.0,
+    "host_ip": "172.16.5.20",
+    "port": "102",
+    "source_tool": "dragos"
+  },
+  {
+    "kind": "vuln",
+    "plugin_id": null,
+    "name": "Weak DNP3 Authentication",
+    "severity": "high",
+    "cve": ["CVE-2021-33012", "CVE-2021-33013"],
+    "cvss_base": 8.2,
+    "host_ip": "172.16.5.21",
+    "port": "20000",
+    "source_tool": "dragos"
+  },
+  {
+    "kind": "vuln",
+    "plugin_id": null,
+    "name": "Cleartext Protocol Usage",
+    "severity": "low",
+    "cve": [],
+    "cvss_base": 3.1,
+    "host_ip": "172.16.5.22",
+    "port": "23",
+    "source_tool": "dragos"
+  }
+]

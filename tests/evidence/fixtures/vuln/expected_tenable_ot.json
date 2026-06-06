@@ -1,0 +1,35 @@
+[
+  {
+    "kind": "vuln",
+    "plugin_id": "500123",
+    "name": "Outdated Firmware on PLC",
+    "severity": "high",
+    "cve": ["CVE-2021-22681"],
+    "cvss_base": 7.5,
+    "host_ip": "192.168.1.10",
+    "port": "502",
+    "source_tool": "tenable_ot"
+  },
+  {
+    "kind": "vuln",
+    "plugin_id": "500124",
+    "name": "Default Credentials Detected",
+    "severity": "critical",
+    "cve": ["CVE-2020-12345", "CVE-2020-12346"],
+    "cvss_base": 9.1,
+    "host_ip": "192.168.1.11",
+    "port": "44818",
+    "source_tool": "tenable_ot"
+  },
+  {
+    "kind": "vuln",
+    "plugin_id": "500125",
+    "name": "SNMP Agent Default Community",
+    "severity": "medium",
+    "cve": [],
+    "cvss_base": 5.0,
+    "host_ip": "192.168.1.12",
+    "port": "161",
+    "source_tool": "tenable_ot"
+  }
+]
