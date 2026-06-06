@@ -1,0 +1,31 @@
+{
+  "vulnerabilities": [
+    {
+      "title": "Unauthenticated Remote Code Execution in Engineering Workstation",
+      "severity": "Critical",
+      "cve": ["CVE-2022-1161"],
+      "cvss": 10.0,
+      "ip": "172.16.5.20",
+      "port": "102",
+      "last_seen": "2026-05-30T14:22:00Z"
+    },
+    {
+      "title": "Weak DNP3 Authentication",
+      "severity": "High",
+      "cve": ["CVE-2021-33012", "CVE-2021-33013"],
+      "cvss": 8.2,
+      "ip": "172.16.5.21",
+      "port": "20000",
+      "last_seen": "2026-05-29T09:10:00Z"
+    },
+    {
+      "title": "Cleartext Protocol Usage",
+      "severity": "Low",
+      "cve": [],
+      "cvss": 3.1,
+      "ip": "172.16.5.22",
+      "port": "23",
+      "last_seen": "2026-05-28T00:00:00Z"
+    }
+  ]
+}

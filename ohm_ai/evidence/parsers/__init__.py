@@ -11,5 +11,6 @@ from __future__ import annotations
 
 from ohm_ai.evidence.parsers import assets as assets  # noqa: F401  (registers "asset_inventory")
 from ohm_ai.evidence.parsers import firewall as firewall  # noqa: F401  (registers "firewall_config")
+from ohm_ai.evidence.parsers import vuln as vuln  # noqa: F401  (registers "vuln_scan")
 
-__all__ = ["assets", "firewall"]
+__all__ = ["assets", "firewall", "vuln"]
