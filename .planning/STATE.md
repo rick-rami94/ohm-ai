@@ -2,15 +2,15 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: ready_to_plan
-stopped_at: Phase 02 complete (6/6) — ready to discuss Phase 03
-last_updated: 2026-06-06T02:55:41.146Z
-last_activity: 2026-06-06 -- Phase 01 execution started
+status: planning
+stopped_at: Phase 1 context gathered
+last_updated: "2026-06-06T03:00:17.849Z"
+last_activity: 2026-06-06
 progress:
   total_phases: 9
   completed_phases: 1
   total_plans: 10
-  completed_plans: 6
+  completed_plans: 7
   percent: 11
 ---
 
@@ -30,7 +30,7 @@ Plan: Not started
 Status: Ready to plan
 Last activity: 2026-06-06
 
-Progress: [░░░░░░░░░░] 0%
+Progress: [███████░░░] 70%
 
 ## Performance Metrics
 
@@ -44,6 +44,7 @@ Progress: [░░░░░░░░░░] 0%
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
+| 01 | 1 | ~7m | ~7m |
 | 02 | 6 | - | - |
 
 **Recent Trend:**
@@ -65,6 +66,8 @@ Recent decisions affecting current work:
 - [Roadmap]: Deterministic plumbing (evidence, scoring, crosswalk, report structure) split from LLM reasoning phases.
 - [Roadmap]: Grounding + citation-verification + eval-harness contract proven in the Phase 4 zones & conduits vertical slice before scaling.
 - [Roadmap]: UI built last (Phase 9) on a stable backend contract.
+- [01-01]: Standards-as-data Walking Skeleton spine built — deterministic seeds->SQLite build, GOVERN-aware CSF allow-list gate rejects withdrawn 1.1 ids (ID.GV-01/PR.AC-01), bidirectional crosswalk resolver, nullable verbatim_source_ref Phase-4 seam; 24 tests green on the fixture set. STD-01..04 spine established; full breadth (106-id allow-list, full 62443 skeleton + Rick rubric, bridged crosswalk) lands in Plans 01-02/03/04.
+- [01-01]: Relationship modeled as enum.StrEnum (not str+Enum) to satisfy project ruff UP042.
 
 ### Pending Todos
 
@@ -88,6 +91,6 @@ Items acknowledged and carried forward from previous milestone close:
 
 ## Session Continuity
 
-Last session: 2026-06-06T02:01:08.876Z
+Last session: 2026-06-06T03:00:17.832Z
 Stopped at: Phase 1 context gathered
-Resume file: .planning/phases/01-standards-as-data-crosswalk-foundation/01-CONTEXT.md
+Resume file: None
