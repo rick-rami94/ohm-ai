@@ -1,0 +1,71 @@
+{
+  "unmapped_columns": ["Vendor", "Notes"],
+  "assets": [
+    {
+      "row": 2,
+      "payload": {
+        "kind": "asset",
+        "name": "PLC-01",
+        "ip": "10.0.1.10",
+        "asset_type": "PLC",
+        "vendor": null,
+        "zone": "Cell-A",
+        "purdue_level": null,
+        "criticality": "High",
+        "raw_row": {
+          "Device Name": "PLC-01",
+          "IP Addr": "10.0.1.10",
+          "Type": "PLC",
+          "Vendor": "Siemens",
+          "Zone": "Cell-A",
+          "Crit": "High",
+          "Notes": "primary line controller"
+        }
+      }
+    },
+    {
+      "row": 3,
+      "payload": {
+        "kind": "asset",
+        "name": "HMI-02",
+        "ip": "10.0.1.20",
+        "asset_type": "HMI",
+        "vendor": null,
+        "zone": "Cell-A",
+        "purdue_level": null,
+        "criticality": "Medium",
+        "raw_row": {
+          "Device Name": "HMI-02",
+          "IP Addr": "10.0.1.20",
+          "Type": "HMI",
+          "Vendor": "Rockwell",
+          "Zone": "Cell-A",
+          "Crit": "Medium",
+          "Notes": "operator station"
+        }
+      }
+    },
+    {
+      "row": 4,
+      "payload": {
+        "kind": "asset",
+        "name": "SW-CORE",
+        "ip": "10.0.0.1",
+        "asset_type": "switch",
+        "vendor": null,
+        "zone": "Core",
+        "purdue_level": null,
+        "criticality": "High",
+        "raw_row": {
+          "Device Name": "SW-CORE",
+          "IP Addr": "10.0.0.1",
+          "Type": "switch",
+          "Vendor": "Cisco",
+          "Zone": "Core",
+          "Crit": "High",
+          "Notes": "core OT switch"
+        }
+      }
+    }
+  ]
+}
