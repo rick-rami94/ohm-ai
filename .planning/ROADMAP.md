@@ -13,7 +13,7 @@ Ohm AI turns a pile of raw OT site evidence into a defensible, standards-mapped 
 Decimal phases appear between their surrounding integers in numeric order.
 
 - [ ] **Phase 1: Standards-as-Data + Crosswalk Foundation** - Versioned 62443 + CSF 2.0 control catalog and deterministic crosswalk, with zero verbatim 62443 text shipped
-- [ ] **Phase 2: Evidence Pipeline** - Deterministic ingest/parse/normalize of heterogeneous OT evidence into a common internal model
+- [x] **Phase 2: Evidence Pipeline** - Deterministic ingest/parse/normalize of heterogeneous OT evidence into a common internal model (completed 2026-06-06)
 - [ ] **Phase 3: Traceability Data Model + Persistence** - SQLite schema linking finding -> evidence -> control -> score -> run manifest, with engagement isolation
 - [ ] **Phase 4: Zones & Conduits Vertical Slice (RAG + Grounded Agent + Eval Gate)** - One domain end-to-end proving retrieve -> grounded finding -> verified citation -> mini-report, with the eval harness as a release gate
 - [ ] **Phase 5: Remaining Domain Agents** - Replicate the proven pattern across all assessment domains and remaining frameworks (62443-3-3, -2-1, full CSF 2.0)
@@ -52,11 +52,11 @@ Decimal phases appear between their surrounding integers in numeric order.
   4. Assessor can review and correct normalized data (e.g., asset column mapping) before an assessment runs, and no agent ever reads a raw file
 **Plans**: 6 plans
 - [x] 02-01-PLAN.md — Scaffold + keystone EvidenceItem model + engagement isolation + sha256 blobs + per-engagement SQLite + parser registry + ingest + EVID-10 review contract (EVID-01/09/10) [Wave 0]
-- [ ] 02-02-PLAN.md — Asset inventory slice: pandas/openpyxl + column-mapping proposal/correction (EVID-02/10) [Wave 1]
-- [ ] 02-03-PLAN.md — Firewall/ACL IR slice: vendor-detect -> IOS/ASA/Junos adapters -> ordered FirewallRuleIR + implicit-deny; FortiGate/unknown fail loud (EVID-04) [Wave 1]
-- [ ] 02-04-PLAN.md — Vuln-scan slice: defusedxml Nessus (proven) + pluggable adapter stubs for Tenable.ot/Claroty/Dragos; XXE-safe; unknown schema fails loud (EVID-05) [Wave 1]
-- [ ] 02-05-PLAN.md — Document slice: PyMuPDF fast path + Docling fallback -> DocumentEvidence text+spans (interview notes/policy/prior assessment) (EVID-03/06/07) [Wave 1]
-- [ ] 02-06-PLAN.md — Network-diagram slice: RapidOCR labels-only -> TopologyDraft(draft) + assessor confirmation gate blocking analysis until confirmed (EVID-08) [Wave 1]
+- [x] 02-02-PLAN.md — Asset inventory slice: pandas/openpyxl + column-mapping proposal/correction (EVID-02/10) [Wave 1]
+- [x] 02-03-PLAN.md — Firewall/ACL IR slice: vendor-detect -> IOS/ASA/Junos adapters -> ordered FirewallRuleIR + implicit-deny; FortiGate/unknown fail loud (EVID-04) [Wave 1]
+- [x] 02-04-PLAN.md — Vuln-scan slice: defusedxml Nessus (proven) + pluggable adapter stubs for Tenable.ot/Claroty/Dragos; XXE-safe; unknown schema fails loud (EVID-05) [Wave 1]
+- [x] 02-05-PLAN.md — Document slice: PyMuPDF fast path + Docling fallback -> DocumentEvidence text+spans (interview notes/policy/prior assessment) (EVID-03/06/07) [Wave 1]
+- [x] 02-06-PLAN.md — Network-diagram slice: RapidOCR labels-only -> TopologyDraft(draft) + assessor confirmation gate blocking analysis until confirmed (EVID-08) [Wave 1]
 
 ### Phase 3: Traceability Data Model + Persistence
 **Goal**: The shared persistence contract every later component reads/writes: a SQLite schema linking finding -> evidence span -> control ID+version -> score -> run manifest, with per-engagement isolation, designed before any findings exist.
@@ -153,7 +153,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> 9
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Standards-as-Data + Crosswalk Foundation | 0/4 | Planned | - |
-| 2. Evidence Pipeline | 1/6 | In Progress|  |
+| 2. Evidence Pipeline | 6/6 | Complete   | 2026-06-06 |
 | 3. Traceability Data Model + Persistence | 0/TBD | Not started | - |
 | 4. Zones & Conduits Vertical Slice | 0/TBD | Not started | - |
 | 5. Remaining Domain Agents | 0/TBD | Not started | - |
