@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# uv / venv
+.venv/
+uv.lock.tmp
+
+# Engagement data — client OT evidence must never be committed
+engagements/
+
+# Local model caches (Docling / RapidOCR ONNX) — downloaded on first use
+.cache/
+models/
+*.onnx
+
+# Test / tooling
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
