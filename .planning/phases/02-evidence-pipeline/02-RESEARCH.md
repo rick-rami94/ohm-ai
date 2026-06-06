@@ -100,7 +100,7 @@ The stack is fully locked by CLAUDE.md and is not re-litigated here — every pa
 |---------|---------|---------|-------------|
 | rapidocr-onnxruntime | 1.4.4 (2025-01-17) | Local OCR engine for diagram labels / scanned docs (via Docling or standalone) | EVID-08 label extraction; scanned policy PDFs. Note: older release date — pin and pre-cache models `[VERIFIED: PyPI]` |
 | defusedxml | 0.7.1 (2021-03-08) | XML-bomb / XXE hardening wrapper for Nessus XML parsing | **Required** for parsing untrusted client XML (see Security). Stable, intentionally low-churn `[VERIFIED: PyPI]` |
-| python-dateutil | 2.9.0.post0 | Robust parsing of heterogeneous date strings in scan exports / inventories | When normalizing `last_seen` / scan timestamps across vendor formats `[ASSUMED — common choice, confirm need]` |
+| python-dateutil | 2.9.0.post0 | Robust parsing of heterogeneous date strings in scan exports / inventories | When normalizing `last_seen` / scan timestamps across vendor formats. `[CONFIRMED — added to CLAUDE.md locked stack during Phase 2 planning, 2026-06-05]` |
 | pytest + pytest-asyncio | latest (dev) | Golden-fixture + fail-loud tests per parser | Every slice (see Validation Architecture) `[VERIFIED: CLAUDE.md]` |
 
 ### Alternatives Considered
@@ -576,19 +576,15 @@ def load_assets(path: str) -> tuple[pd.DataFrame, ColumnMapping]:
 | A5 | Tenable.ot/Claroty/Dragos exports are CSV/JSON with vendor-specific columns (not a shared schema) | Pattern 3 | Medium — exact columns must be verified against real sample files at implementation; treat as fixtures |
 | A6 | The minimum EVID-10 surface is FastAPI endpoints (UI-drivable later), not a UI | Pattern 6 / Discretion | Low — CLI/JSON round-trip is an equally valid v1 minimum |
 
-## Open Questions
+## Open Questions (RESOLVED)
 
-1. **Phase 2 ↔ Phase 3 persistence boundary (the one genuine open decision).**
-   - What we know: Phase 2 defines the Pydantic/SQLModel models and produces normalized `EvidenceItem`s; Phase 3 owns the durable traceability schema (finding→evidence→clause→score→manifest) + engagement-namespaced SQLite/LanceDB.
-   - What's unclear: does Phase 2 persist `EvidenceItem`s to its own `evidence.sqlite` now, or only produce in-memory/JSON normalized output that Phase 3's schema later absorbs?
-   - Recommendation: **Phase 2 persists `EvidenceItem`s (with `Provenance`) to a per-engagement SQLite via SQLModel now**, designing the table so Phase 3 can extend it (add finding/score/manifest tables) without migrating evidence rows. This makes each vertical slice independently testable and demoable, and Phase 3 builds *on top of* a real evidence table rather than inventing one. Confirm with planner.
+> Resolved during /gsd:plan-phase 2 (2026-06-05). Decisions below are locked into the plans.
 
-2. **Does Phase 2 chunk/embed for RAG, or stop at normalized text?**
-   - What we know: SUMMARY.md's Phase 2 description mentions chunking/embedding into LanceDB; ROADMAP Phase 4 owns RAG-01 (corpus indexing).
-   - What's unclear: which phase actually runs the embedder.
-   - Recommendation: **Phase 2 stops at normalized text + structure + spans.** Chunking strategy is clause/standards-aware (a RAG concern) and embedding model choice is a Phase 4 decision. Keeping embedding out of Phase 2 keeps it purely deterministic and avoids coupling to the RAG design. Confirm with planner. (This contradicts a line in SUMMARY.md — flag for resolution.)
+1. **Phase 2 ↔ Phase 3 persistence boundary** — **RESOLVED: Phase 2 persists `EvidenceItem`s (with `Provenance`) to a per-engagement SQLite via SQLModel now**, designing the table so Phase 3 can extend it (add finding/score/manifest tables) without migrating evidence rows. Each vertical slice is independently testable and demoable; Phase 3 builds on top of a real evidence table rather than inventing one. (Implemented in plan 02-01.)
 
-3. **Real sample files for vuln exports.** Tenable.ot/Claroty/Dragos CSV/JSON column schemas must be verified against actual export samples before the EVID-05 adapters are final. Recommendation: gather one real (or sanitized) sample per tool during planning; treat each as a golden fixture.
+2. **Does Phase 2 chunk/embed for RAG, or stop at normalized text?** — **RESOLVED: Phase 2 stops at normalized text + structure + spans. NO chunking/embedding.** Chunking strategy is clause/standards-aware (a RAG concern) and embedding model choice is a Phase 4 decision (RAG-01). This explicitly overrides the contradicting line in SUMMARY.md in favor of keeping Phase 2 purely deterministic and decoupled from RAG design. (Enforced by a grep gate in plan 02-05.)
+
+3. **Real sample files for vuln exports (Tenable.ot/Claroty/Dragos).** — **RESOLVED: build best-effort parsers for all four named vendors now** (Nessus from its well-understood `.nessus` XML; Tenable.ot/Claroty/Dragos from public/documented CSV/JSON schemas), accepting higher mis-parse risk on the three unverified vendors. Each non-Nessus adapter ships with a documented "schema unverified — harden when a real/sanitized sample arrives" caveat and best-effort golden fixtures; they are hardened against real exports as samples become available. EVID-05 is delivered for all four vendors (user decision, 2026-06-05 — "Best-effort all four now"). (Implemented in plan 02-04.)
 
 ## Environment Availability
 
