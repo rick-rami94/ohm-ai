@@ -403,19 +403,24 @@ Factual, non-copyrightable structure the ID-skeleton generator must produce (Ric
 | A4 | ISAGCA has no machine-readable 62443↔CSF 2.0 file (only PDFs) as of this research | Pitfall 3 | Low-Medium — if a structured file surfaces, it's a bonus cross-check, not a blocker. |
 | A5 | Editions in scope are 62443-3-3:2013, 62443-3-2:2020, 62443-2-1 Ed 2.0:2024, CSF 2.0 | Skeleton Facts | Low — Rick confirms against his licensed copies (D-09 / CONTEXT specifics). |
 
-## Open Questions
+## Open Questions (RESOLVED)
+
+> All three are planning questions disposed of by the Phase 1 plan set — none is an unresolved technical unknown blocking execution.
 
 1. **Exact 62443 ID inventories (-3-3 SR/RE, -3-2 ZCR sub-IDs, -2-1 SPE IDs + maturity scale).**
    - What we know: the FR/SR/RE, ZCR-1..7, and SPE/maturity *structures* (above).
    - What's unclear: the precise, complete ID lists and counts — these live in the paywalled standards.
    - Recommendation: this is the D-07 human task. Plan a `autonomous:false` task where Rick supplies/confirms the ID skeleton; the scaffolder generates record stubs from his list, not from these secondary sources.
+   - **RESOLVED:** handled by Plan 01-03 Task 2 (`autonomous:false` / `checkpoint:human-action` — Rick confirms the ID skeleton; executor forbidden from fabricating IDs).
 
 2. **CSF 1.1→2.0 bridge completeness for the specific 62443-3-3 OLIR mappings.**
    - What we know: NIST publishes an official 1.1→2.0 change-analysis/transition mapping.
    - What's unclear: whether every 1.1 CSF id referenced by OLIR 101 maps cleanly to a single 2.0 id.
    - Recommendation: build the bridge as data; flag any 1.1 id with no clean 2.0 target for Rick's review (`source="assessor-authored"`, `bridged_from_1_1=true`).
+   - **RESOLVED:** handled by Plan 01-04 Task 1 (build the bridge as data) + needs-review routing for unmapped 1.1 ids.
 
 3. **Legal read on the authored rubric** (carried from STATE.md). Non-code checkpoint before commercial ship.
+   - **RESOLVED:** handled by Plan 01-04 Task 4 (legal-read checkpoint gate).
 
 ## Environment Availability
 
