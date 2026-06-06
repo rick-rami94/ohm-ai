@@ -1,0 +1,38 @@
+{
+  "response": {
+    "elements": [
+      {
+        "elementIdentifier": "GV",
+        "elementTypeIdentifier": "function",
+        "title": "GOVERN",
+        "elements": [
+          {
+            "elementIdentifier": "GV.OC",
+            "elementTypeIdentifier": "category",
+            "elements": [
+              {
+                "elementIdentifier": "GV.OC-01",
+                "elementTypeIdentifier": "subcategory",
+                "text": "The organizational mission is understood and informs cybersecurity risk management"
+              },
+              {
+                "elementIdentifier": "ID.AM-06",
+                "elementTypeIdentifier": "subcategory",
+                "text": "Cybersecurity roles and responsibilities for the entire workforce and third-party stakeholders (e.g., suppliers, customers, partners) are established",
+                "elements": [
+                  {
+                    "elementTypeIdentifier": "withdraw_reason",
+                    "text": "Incorporated into GV.RR-02, GV.SC-02"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "_note": "Trimmed slice of the NIST CSF JSON for offline tests. Contains one clean GV.* subcategory and one WITHDRAWN subcategory (with a withdraw_reason child) so the de-withdrawal filter can be exercised without the full feed or any network.",
+  "_clean_id": "GV.OC-01",
+  "_withdrawn_id": "ID.AM-06"
+}

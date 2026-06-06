@@ -17,6 +17,10 @@ engagements/
 # Built standards catalog — rebuildable from git-tracked seeds (D-08); never committed
 ohm_ai/standards/data/catalog.db
 
+# Raw NIST CSF JSON snapshot (~2MB) — developer-local input to scripts/build_csf_allowlist.py;
+# the de-withdrawn 106-id result is vendored in data/reference/csf_2_0_allowlist.json instead.
+scripts/.csf_elements_raw.json
+
 # Local model caches (Docling / RapidOCR ONNX) — downloaded on first use
 .cache/
 models/
