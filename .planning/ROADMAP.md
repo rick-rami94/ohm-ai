@@ -37,7 +37,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 **Plans**: 4 plans
 - [x] 01-01-PLAN.md — Walking Skeleton: scaffold + models + deterministic seed->SQLite build + catalog query + bidirectional crosswalk resolver + CSF allow-list gate, proven end-to-end on a tiny fixture set (Wave 1)
 - [x] 01-02-PLAN.md — Full CSF 2.0 catalog (106 subcategories) + de-withdrawn 106-id allow-list builder/snapshot + hardened allow-list gate (Wave 2)
-- [ ] 01-03-PLAN.md — 62443 ID-skeleton scaffolder + Rick's ID-confirm + authored rubric for -3-3/-3-2/-2-1 (zero verbatim) (Wave 2)
+- [x] 01-03-PLAN.md — 62443 ID-skeleton scaffolder + Rick's ID-confirm + authored rubric for -3-3/-3-2/-2-1 (zero verbatim) (Wave 2)
 - [ ] 01-04-PLAN.md — Full crosswalk: OLIR 1.1->2.0 bridge + ISAGCA cross-check + Rick-curated -3-2/-2-1 gaps + legal-read checkpoint (Wave 3)
 
 ### Phase 2: Evidence Pipeline
@@ -152,7 +152,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> 9
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Standards-as-Data + Crosswalk Foundation | 2/4 | In Progress|  |
+| 1. Standards-as-Data + Crosswalk Foundation | 3/4 | In Progress|  |
 | 2. Evidence Pipeline | 6/6 | Complete   | 2026-06-06 |
 | 3. Traceability Data Model + Persistence | 0/TBD | Not started | - |
 | 4. Zones & Conduits Vertical Slice | 0/TBD | Not started | - |
