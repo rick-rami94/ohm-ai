@@ -1,13 +1,77 @@
-# IEC 62443-2-1 Ed 2.0:2024 — Asset-owner security program elements (SPE) + maturity.
-# SKELETON FIXTURE: one representative SPE record. Full breadth lands in Plan 01-03.
-#
-# COPYRIGHT-SAFE (STD-02): `rubric` is freshly-authored PLACEHOLDER prose, NOT verbatim
-# 62443 text. SPE identifiers + maturity-scale facts are non-copyrightable structure.
-framework: "62443-2-1"
-edition: "62443-2-1 Ed 2.0:2024"
+# 62443-2-1 (62443-2-1 Ed 2.0:2024) — SYNTHETIC MVP seed.
+# Rubric prose is freshly-authored SYNTHETIC placeholder (zero verbatim 62443).
+# IDs + FR/ZCR/SPE structure are public facts; SL/maturity values are illustrative.
+# Replace rubric + confirm IDs/SL against licensed copies before any client use.
+framework: 62443-2-1
+edition: 62443-2-1 Ed 2.0:2024
 requirements:
-  - control_id: "SPE 1.1"
-    part: "Security Program — organizational governance"
-    maturity_level: 2
-    cross_refs: []
-    rubric: "PLACEHOLDER — Rick authors in Plan 03. Assess whether the asset owner has established and maintains a documented cybersecurity program with assigned ownership."
+- control_id: SPE 1.1
+  part: Organizational cybersecurity governance and accountability
+  cross_refs: []
+  maturity_level: 2
+  rubric: '[SYNTHETIC PLACEHOLDER — not validated; replace with assessor-authored
+    rubric before client use] Assess whether the asset owner has established and operates:
+    organizational cybersecurity governance and accountability.'
+- control_id: SPE 2.1
+  part: Cybersecurity risk management process
+  cross_refs: []
+  maturity_level: 2
+  rubric: '[SYNTHETIC PLACEHOLDER — not validated; replace with assessor-authored
+    rubric before client use] Assess whether the asset owner has established and operates:
+    cybersecurity risk management process.'
+- control_id: SPE 3.1
+  part: OT asset inventory and asset management
+  cross_refs: []
+  maturity_level: 3
+  rubric: '[SYNTHETIC PLACEHOLDER — not validated; replace with assessor-authored
+    rubric before client use] Assess whether the asset owner has established and operates:
+    ot asset inventory and asset management.'
+- control_id: SPE 4.1
+  part: Identity and access management for OT
+  cross_refs: []
+  maturity_level: 2
+  rubric: '[SYNTHETIC PLACEHOLDER — not validated; replace with assessor-authored
+    rubric before client use] Assess whether the asset owner has established and operates:
+    identity and access management for ot.'
+- control_id: SPE 5.1
+  part: Security awareness and competency program
+  cross_refs: []
+  maturity_level: 1
+  rubric: '[SYNTHETIC PLACEHOLDER — not validated; replace with assessor-authored
+    rubric before client use] Assess whether the asset owner has established and operates:
+    security awareness and competency program.'
+- control_id: SPE 6.1
+  part: Business continuity and OT disaster recovery
+  cross_refs: []
+  maturity_level: 2
+  rubric: '[SYNTHETIC PLACEHOLDER — not validated; replace with assessor-authored
+    rubric before client use] Assess whether the asset owner has established and operates:
+    business continuity and ot disaster recovery.'
+- control_id: SPE 7.1
+  part: Incident detection, response and recovery
+  cross_refs: []
+  maturity_level: 2
+  rubric: '[SYNTHETIC PLACEHOLDER — not validated; replace with assessor-authored
+    rubric before client use] Assess whether the asset owner has established and operates:
+    incident detection, response and recovery.'
+- control_id: SPE 8.1
+  part: Supply-chain and third-party cybersecurity management
+  cross_refs: []
+  maturity_level: 1
+  rubric: '[SYNTHETIC PLACEHOLDER — not validated; replace with assessor-authored
+    rubric before client use] Assess whether the asset owner has established and operates:
+    supply-chain and third-party cybersecurity management.'
+- control_id: SPE 9.1
+  part: Configuration and change management for OT
+  cross_refs: []
+  maturity_level: 3
+  rubric: '[SYNTHETIC PLACEHOLDER — not validated; replace with assessor-authored
+    rubric before client use] Assess whether the asset owner has established and operates:
+    configuration and change management for ot.'
+- control_id: SPE 10.1
+  part: Continuous monitoring and security event management
+  cross_refs: []
+  maturity_level: 2
+  rubric: '[SYNTHETIC PLACEHOLDER — not validated; replace with assessor-authored
+    rubric before client use] Assess whether the asset owner has established and operates:
+    continuous monitoring and security event management.'

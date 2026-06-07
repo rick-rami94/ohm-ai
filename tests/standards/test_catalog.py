@@ -58,6 +58,17 @@ def test_maturity_and_sl_fields_populated(catalog_db: Path) -> None:
     assert sr is not None and sr.sl_applicability                # -3-3 SL applicability
 
 
+def test_3_2_records_carry_sl_t_slot(catalog_db: Path) -> None:
+    # -3-2 framework-specific field (D-03): every record exposes the sl_t slot, and the
+    # SL-T-determining workflow step (ZCR 5) carries a concrete target SL.
+    rows = list_by_framework("62443-3-2", db_path=catalog_db)
+    assert rows
+    for r in rows:
+        assert hasattr(r, "sl_t")  # slot present on every -3-2 record
+    zcr5 = get_requirement("ZCR 5", db_path=catalog_db)
+    assert zcr5 is not None and zcr5.sl_t is not None and zcr5.sl_t in (1, 2, 3, 4)
+
+
 # --- SC2 / STD-02: zero verbatim 62443 text + verbatim_source_ref seam ---
 
 # Representative verbatim phrasing from the actual IEC 62443 standards. NONE of these
