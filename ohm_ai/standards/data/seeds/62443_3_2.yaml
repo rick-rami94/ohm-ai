@@ -1,12 +1,81 @@
-# IEC 62443-3-2:2020 — Zones & Conduits risk assessment workflow (ZCR 1-7).
-# SKELETON FIXTURE: one representative ZCR record. Full breadth lands in Plan 01-03.
-#
-# COPYRIGHT-SAFE (STD-02): `rubric` is freshly-authored PLACEHOLDER prose, NOT verbatim
-# 62443 text. ZCR identifiers + workflow-step facts are non-copyrightable structure.
-framework: "62443-3-2"
-edition: "62443-3-2:2020"
+# 62443-3-2 (62443-3-2:2020) — SYNTHETIC MVP seed.
+# Rubric prose is freshly-authored SYNTHETIC placeholder (zero verbatim 62443).
+# IDs + FR/ZCR/SPE structure are public facts; SL/maturity values are illustrative.
+# Replace rubric + confirm IDs/SL against licensed copies before any client use.
+framework: 62443-3-2
+edition: 62443-3-2:2020
 requirements:
-  - control_id: "ZCR 5"
-    part: "Detailed cyber risk assessment (determine target SL / SL-T)"
-    cross_refs: ["ZCR 3"]
-    rubric: "PLACEHOLDER — Rick authors in Plan 03. Assess whether a detailed risk assessment was performed for each zone and conduit and a target security level was determined."
+- control_id: ZCR 1
+  part: Identify the system under consideration (SUC)
+  cross_refs:
+  - ZCR 2
+  sl_t: null
+  rubric: '[SYNTHETIC PLACEHOLDER — not validated; replace with assessor-authored
+    rubric before client use] Assess whether the workflow step ''identify the system
+    under consideration (suc)'' was performed and documented.'
+- control_id: ZCR 2
+  part: Perform an initial cyber risk assessment
+  cross_refs:
+  - ZCR 1
+  - ZCR 3
+  sl_t: null
+  rubric: '[SYNTHETIC PLACEHOLDER — not validated; replace with assessor-authored
+    rubric before client use] Assess whether the workflow step ''perform an initial
+    cyber risk assessment'' was performed and documented.'
+- control_id: ZCR 3
+  part: Partition the SUC into zones and conduits
+  cross_refs:
+  - ZCR 2
+  - ZCR 4
+  sl_t: null
+  rubric: '[SYNTHETIC PLACEHOLDER — not validated; replace with assessor-authored
+    rubric before client use] Assess whether the workflow step ''partition the suc
+    into zones and conduits'' was performed and documented.'
+- control_id: ZCR 4
+  part: Decide whether the initial risk exceeds tolerable risk
+  cross_refs:
+  - ZCR 3
+  sl_t: null
+  rubric: '[SYNTHETIC PLACEHOLDER — not validated; replace with assessor-authored
+    rubric before client use] Assess whether the workflow step ''decide whether the
+    initial risk exceeds tolerable risk'' was performed and documented.'
+- control_id: ZCR 5
+  part: Perform a detailed cyber risk assessment (determine SL-T)
+  cross_refs:
+  - ZCR 4
+  sl_t: 3
+  rubric: '[SYNTHETIC PLACEHOLDER — not validated; replace with assessor-authored
+    rubric before client use] Assess whether the workflow step ''perform a detailed
+    cyber risk assessment (determine sl-t)'' was performed and documented.'
+- control_id: ZCR 5.1
+  part: Identify threats, vulnerabilities and consequences per zone/conduit
+  cross_refs:
+  - ZCR 5
+  sl_t: 3
+  rubric: '[SYNTHETIC PLACEHOLDER — not validated; replace with assessor-authored
+    rubric before client use] Assess whether the workflow step ''identify threats,
+    vulnerabilities and consequences per zone/conduit'' was performed and documented.'
+- control_id: ZCR 5.2
+  part: Determine and document the target security level (SL-T) per zone/conduit
+  cross_refs:
+  - ZCR 5
+  sl_t: 3
+  rubric: '[SYNTHETIC PLACEHOLDER — not validated; replace with assessor-authored
+    rubric before client use] Assess whether the workflow step ''determine and document
+    the target security level (sl-t) per zone/conduit'' was performed and documented.'
+- control_id: ZCR 6
+  part: Document cybersecurity requirements, assumptions and constraints
+  cross_refs:
+  - ZCR 5
+  sl_t: null
+  rubric: '[SYNTHETIC PLACEHOLDER — not validated; replace with assessor-authored
+    rubric before client use] Assess whether the workflow step ''document cybersecurity
+    requirements, assumptions and constraints'' was performed and documented.'
+- control_id: ZCR 7
+  part: Asset owner approval of the zone & conduit design and SL-T
+  cross_refs:
+  - ZCR 6
+  sl_t: null
+  rubric: '[SYNTHETIC PLACEHOLDER — not validated; replace with assessor-authored
+    rubric before client use] Assess whether the workflow step ''asset owner approval
+    of the zone & conduit design and sl-t'' was performed and documented.'

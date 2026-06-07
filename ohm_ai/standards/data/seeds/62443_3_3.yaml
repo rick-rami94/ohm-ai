@@ -1,25 +1,209 @@
-# IEC 62443-3-3:2013 — System Security Requirements (SR/RE).
-# SKELETON FIXTURE: a few representative SR records to prove the spine end-to-end.
-# Full SR/RE breadth + Rick's authored rubric lands in Plan 01-03.
-#
-# COPYRIGHT-SAFE (STD-02): `rubric` values below are freshly-authored PLACEHOLDER
-# paraphrase prose, NOT copied from IEC 62443. The repo ships ZERO verbatim 62443 text.
-# `control_id` / `part` / SL applicability are non-copyrightable structural facts.
-framework: "62443-3-3"
-edition: "62443-3-3:2013"
+# 62443-3-3 (62443-3-3:2013) — SYNTHETIC MVP seed.
+# Rubric prose is freshly-authored SYNTHETIC placeholder (zero verbatim 62443).
+# IDs + FR/ZCR/SPE structure are public facts; SL/maturity values are illustrative.
+# Replace rubric + confirm IDs/SL against licensed copies before any client use.
+framework: 62443-3-3
+edition: 62443-3-3:2013
 requirements:
-  - control_id: "SR 1.1"
-    part: "FR1 Identification & Authentication Control"
-    sl_applicability: [1, 2, 3, 4]
-    cross_refs: ["SR 1.2"]
-    rubric: "PLACEHOLDER — Rick authors in Plan 03. Assess whether human users are uniquely identified and authenticated before access to the control system is granted."
-  - control_id: "SR 1.2"
-    part: "FR1 Identification & Authentication Control"
-    sl_applicability: [1, 2, 3, 4]
-    cross_refs: ["SR 1.1"]
-    rubric: "PLACEHOLDER — Rick authors in Plan 03. Assess whether software processes and devices are identified and authenticated where the security level requires it."
-  - control_id: "SR 2.1"
-    part: "FR2 Use Control"
-    sl_applicability: [1, 2, 3, 4]
-    cross_refs: []
-    rubric: "PLACEHOLDER — Rick authors in Plan 03. Assess whether access privileges are enforced according to assigned roles and least-privilege."
+- control_id: SR 1.1
+  part: FR1 Identification & Authentication Control
+  cross_refs: []
+  sl_applicability:
+  - 1
+  - 2
+  - 3
+  - 4
+  rubric: '[SYNTHETIC PLACEHOLDER — not validated; replace with assessor-authored
+    rubric before client use] Assess whether human users are uniquely identified and
+    authenticated before control-system access.'
+- control_id: SR 1.1 RE 1
+  part: FR1 Identification & Authentication Control
+  cross_refs: []
+  sl_applicability:
+  - 2
+  - 3
+  - 4
+  rubric: '[SYNTHETIC PLACEHOLDER — not validated; replace with assessor-authored
+    rubric before client use] Assess whether human-user identification is unique (no
+    shared accounts) where the SL requires it.'
+- control_id: SR 1.2
+  part: FR1 Identification & Authentication Control
+  cross_refs: []
+  sl_applicability:
+  - 1
+  - 2
+  - 3
+  - 4
+  rubric: '[SYNTHETIC PLACEHOLDER — not validated; replace with assessor-authored
+    rubric before client use] Assess whether software processes and devices are identified
+    and authenticated.'
+- control_id: SR 1.5
+  part: FR1 Identification & Authentication Control
+  cross_refs: []
+  sl_applicability:
+  - 1
+  - 2
+  - 3
+  - 4
+  rubric: '[SYNTHETIC PLACEHOLDER — not validated; replace with assessor-authored
+    rubric before client use] Assess whether authenticator (credential) management
+    is enforced for all accounts.'
+- control_id: SR 2.1
+  part: FR2 Use Control
+  cross_refs: []
+  sl_applicability:
+  - 1
+  - 2
+  - 3
+  - 4
+  rubric: '[SYNTHETIC PLACEHOLDER — not validated; replace with assessor-authored
+    rubric before client use] Assess whether access privileges are enforced per assigned
+    role and least privilege.'
+- control_id: SR 2.1 RE 1
+  part: FR2 Use Control
+  cross_refs: []
+  sl_applicability:
+  - 2
+  - 3
+  - 4
+  rubric: '[SYNTHETIC PLACEHOLDER — not validated; replace with assessor-authored
+    rubric before client use] Assess whether privilege enforcement is applied to all
+    users including dual approval where required.'
+- control_id: SR 2.4
+  part: FR2 Use Control
+  cross_refs: []
+  sl_applicability:
+  - 2
+  - 3
+  - 4
+  rubric: '[SYNTHETIC PLACEHOLDER — not validated; replace with assessor-authored
+    rubric before client use] Assess whether mobile-code use is controlled and restricted
+    on the control system.'
+- control_id: SR 3.1
+  part: FR3 System Integrity
+  cross_refs: []
+  sl_applicability:
+  - 1
+  - 2
+  - 3
+  - 4
+  rubric: '[SYNTHETIC PLACEHOLDER — not validated; replace with assessor-authored
+    rubric before client use] Assess whether communication integrity is protected
+    against unauthorized modification in transit.'
+- control_id: SR 3.2
+  part: FR3 System Integrity
+  cross_refs: []
+  sl_applicability:
+  - 1
+  - 2
+  - 3
+  - 4
+  rubric: '[SYNTHETIC PLACEHOLDER — not validated; replace with assessor-authored
+    rubric before client use] Assess whether malicious-code protection is deployed
+    and maintained.'
+- control_id: SR 3.4
+  part: FR3 System Integrity
+  cross_refs: []
+  sl_applicability:
+  - 2
+  - 3
+  - 4
+  rubric: '[SYNTHETIC PLACEHOLDER — not validated; replace with assessor-authored
+    rubric before client use] Assess whether software and information integrity is
+    verified against unauthorized change.'
+- control_id: SR 4.1
+  part: FR4 Data Confidentiality
+  cross_refs: []
+  sl_applicability:
+  - 1
+  - 2
+  - 3
+  - 4
+  rubric: '[SYNTHETIC PLACEHOLDER — not validated; replace with assessor-authored
+    rubric before client use] Assess whether confidentiality of information at rest
+    and in transit is protected.'
+- control_id: SR 4.3
+  part: FR4 Data Confidentiality
+  cross_refs: []
+  sl_applicability:
+  - 2
+  - 3
+  - 4
+  rubric: '[SYNTHETIC PLACEHOLDER — not validated; replace with assessor-authored
+    rubric before client use] Assess whether cryptographic mechanisms protect confidentiality
+    where the SL requires it.'
+- control_id: SR 5.1
+  part: FR5 Restricted Data Flow
+  cross_refs: []
+  sl_applicability:
+  - 1
+  - 2
+  - 3
+  - 4
+  rubric: '[SYNTHETIC PLACEHOLDER — not validated; replace with assessor-authored
+    rubric before client use] Assess whether the network is segmented into zones and
+    conduits per the architecture.'
+- control_id: SR 5.2
+  part: FR5 Restricted Data Flow
+  cross_refs: []
+  sl_applicability:
+  - 1
+  - 2
+  - 3
+  - 4
+  rubric: '[SYNTHETIC PLACEHOLDER — not validated; replace with assessor-authored
+    rubric before client use] Assess whether zone boundary protection controls traffic
+    crossing conduits.'
+- control_id: SR 6.1
+  part: FR6 Timely Response to Events
+  cross_refs: []
+  sl_applicability:
+  - 1
+  - 2
+  - 3
+  - 4
+  rubric: '[SYNTHETIC PLACEHOLDER — not validated; replace with assessor-authored
+    rubric before client use] Assess whether audit logs are generated for security-relevant
+    events and access is controlled.'
+- control_id: SR 6.2
+  part: FR6 Timely Response to Events
+  cross_refs: []
+  sl_applicability:
+  - 2
+  - 3
+  - 4
+  rubric: '[SYNTHETIC PLACEHOLDER — not validated; replace with assessor-authored
+    rubric before client use] Assess whether continuous monitoring detects and reports
+    security events in a timely manner.'
+- control_id: SR 7.1
+  part: FR7 Resource Availability
+  cross_refs: []
+  sl_applicability:
+  - 1
+  - 2
+  - 3
+  - 4
+  rubric: '[SYNTHETIC PLACEHOLDER — not validated; replace with assessor-authored
+    rubric before client use] Assess whether denial-of-service protection preserves
+    essential control-system functions.'
+- control_id: SR 7.3
+  part: FR7 Resource Availability
+  cross_refs: []
+  sl_applicability:
+  - 1
+  - 2
+  - 3
+  - 4
+  rubric: '[SYNTHETIC PLACEHOLDER — not validated; replace with assessor-authored
+    rubric before client use] Assess whether control-system backups are maintained
+    and recoverable.'
+- control_id: SR 7.6
+  part: FR7 Resource Availability
+  cross_refs: []
+  sl_applicability:
+  - 2
+  - 3
+  - 4
+  rubric: '[SYNTHETIC PLACEHOLDER — not validated; replace with assessor-authored
+    rubric before client use] Assess whether network and security configuration settings
+    are managed to a known-good baseline.'
