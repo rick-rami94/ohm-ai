@@ -61,22 +61,23 @@ def _ingest_evidence(root: Path) -> None:
     assets = ingest_file(
         engagement, root, _DEMO_DATA / "cascade_falls_assets.csv", "cascade_falls_assets.csv"
     )
-    asset_items = [i for i in assets if isinstance(i.payload, Asset)]
+    asset_payloads = [i.payload for i in assets if isinstance(i.payload, Asset)]
     by_zone: dict[str, int] = {}
-    for it in asset_items:
-        by_zone[it.payload.zone or "(unzoned)"] = by_zone.get(it.payload.zone or "(unzoned)", 0) + 1
-    print(f"  Asset inventory  : {len(asset_items)} assets normalized")
+    for a in asset_payloads:
+        zone = a.zone or "(unzoned)"
+        by_zone[zone] = by_zone.get(zone, 0) + 1
+    print(f"  Asset inventory  : {len(asset_payloads)} assets normalized")
     for zone, n in sorted(by_zone.items()):
         print(f"      {zone:<22} {n}")
 
     fw = ingest_file(
         engagement, root, _DEMO_DATA / "cascade_falls_firewall.cfg", "cascade_falls_firewall.cfg"
     )
-    rules = [i for i in fw if isinstance(i.payload, FirewallRuleIR)]
-    permits = sum(1 for r in rules if r.payload.action == "permit")
-    denies = sum(1 for r in rules if r.payload.action == "deny")
-    implicit = sum(1 for r in rules if r.payload.is_implicit)
-    vendor = rules[0].payload.vendor if rules else "n/a"
+    rules = [i.payload for i in fw if isinstance(i.payload, FirewallRuleIR)]
+    permits = sum(r.action == "permit" for r in rules)
+    denies = sum(r.action == "deny" for r in rules)
+    implicit = sum(r.is_implicit for r in rules)
+    vendor = rules[0].vendor if rules else "n/a"
     print(
         f"  Firewall ACL     : {len(rules)} rules parsed (vendor={vendor}; "
         f"{permits} permit / {denies} deny; {implicit} implicit-deny) — order preserved"

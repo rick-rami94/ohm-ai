@@ -50,9 +50,7 @@ def test_same_bytes_same_path_different_bytes_different_path(tmp_engagement_root
 
 def test_store_blob_path_traversal_is_neutralized(tmp_engagement_root: Path):
     """A '../../etc/passwd' declared_name must NOT escape the engagement raw/ dir."""
-    ref = store_blob(
-        "eng-A", tmp_engagement_root, b"payload", declared_name="../../etc/passwd"
-    )
+    ref = store_blob("eng-A", tmp_engagement_root, b"payload", declared_name="../../etc/passwd")
     raw_dir = (engagement_dir(tmp_engagement_root, "eng-A") / "raw").resolve()
     stored = ref.path.resolve()
     # stored path stays strictly inside the engagement raw/ dir

@@ -21,9 +21,7 @@ def _engine(db_path: str | Path):
     return create_engine(f"sqlite:///{Path(db_path)}")
 
 
-def _resolve(
-    control_id: str, db_path: str | Path
-) -> list[CrosswalkEdge]:
+def _resolve(control_id: str, db_path: str | Path) -> list[CrosswalkEdge]:
     """All edges touching ``control_id`` on either side, deterministically ordered.
 
     Matches either the ``source_id`` or the ``target_id``, so the resolver is symmetric:
@@ -48,15 +46,11 @@ def _resolve(
         )
 
 
-def to_800_53(
-    csf_id: str, db_path: str | Path = DEFAULT_DB_PATH
-) -> list[CrosswalkEdge]:
+def to_800_53(csf_id: str, db_path: str | Path = DEFAULT_DB_PATH) -> list[CrosswalkEdge]:
     """CSF 2.0 -> SP 800-53: edges mapping a CSF subcategory onto 800-53 control(s)."""
     return [e for e in _resolve(csf_id, db_path) if e.source_id == csf_id]
 
 
-def to_csf(
-    control_id: str, db_path: str | Path = DEFAULT_DB_PATH
-) -> list[CrosswalkEdge]:
+def to_csf(control_id: str, db_path: str | Path = DEFAULT_DB_PATH) -> list[CrosswalkEdge]:
     """SP 800-53 -> CSF 2.0: edges mapping an 800-53 control back onto CSF subcategory(ies)."""
     return [e for e in _resolve(control_id, db_path) if e.target_id == control_id]

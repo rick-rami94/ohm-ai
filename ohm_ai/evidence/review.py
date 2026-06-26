@@ -102,9 +102,7 @@ def set_column_mapping(
     return item
 
 
-def _transition(
-    item_id: str, engagement_id: str, root: Path, status: ReviewStatus
-) -> EvidenceItem:
+def _transition(item_id: str, engagement_id: str, root: Path, status: ReviewStatus) -> EvidenceItem:
     item = _load(item_id, engagement_id, root)
     item = item.model_copy(update={"review_status": status})
     _store(engagement_id, root).update_item(item)

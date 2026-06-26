@@ -74,9 +74,7 @@ def store_blob(
     Same bytes -> same path (idempotent); different bytes -> different path.
     """
     if len(data) > max_bytes:
-        raise BlobTooLargeError(
-            f"blob is {len(data)} bytes, exceeds cap of {max_bytes} bytes"
-        )
+        raise BlobTooLargeError(f"blob is {len(data)} bytes, exceeds cap of {max_bytes} bytes")
     raw_dir = engagement_dir(root, engagement_id) / "raw"
     digest = hashlib.sha256(data).hexdigest()
     target = raw_dir / digest  # filename IS the digest — declared_name ignored as a path

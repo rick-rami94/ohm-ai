@@ -46,7 +46,7 @@ Ohm AI is a local-first, multi-agent OT/ICS cybersecurity assessment tool. It in
 ### Supporting Libraries
 | Library | Version | Purpose | When to Use |
 |---------|---------|---------|-------------|
-| **pypdf** | 5.9.x | Default fast text extraction | **BSD-3-Clause**, pure-Python — the default engine for clean text-based PDFs, shipped in the MIT core. Handles the EVID-03/06/07 acceptance without any extra. |
+| **pypdf** | 6.14.x | Default fast text extraction | **BSD-3-Clause**, pure-Python — the default engine for clean text-based PDFs, shipped in the MIT core. Handles the EVID-03/06/07 acceptance without any extra. |
 | **PyMuPDF** | 1.27.x | Optional high-fidelity text engine | Faster/higher-fidelity on some PDFs, but **AGPL-3.0** — kept OUT of the core and installed only via the `[pymupdf]` extra, selected explicitly with `force_engine="pymupdf"`. Imported lazily so the MIT core never imports AGPL code (see NOTICE). |
 | **sentence-transformers** | 5.5.x | Run embeddings + rerankers locally | Hosts bge-m3, Qwen3-Embedding, and bge-reranker-v2-m3 with a clean Python API. The retrieval workhorse. |
 | **bge-reranker-v2-m3** | latest | Cross-encoder reranking | Always-on in this project. Rerankers give 15–40% precision lift over embeddings alone and measurably boost faithfulness — directly reduces mis-citation of the wrong control. 278M params, cheap on CPU/GPU. |
@@ -130,7 +130,7 @@ Ohm AI is a local-first, multi-agent OT/ICS cybersecurity assessment tool. It in
 | sentence-transformers 5.5.x | bge-m3, bge-reranker-v2-m3, Qwen3-Embedding | All run locally; first run downloads weights — pre-cache for an air-gapped assessor machine. |
 | LanceDB 0.33.x | Python 3.10+ | Embedded; no server. Re-index required if you change the embedding model. |
 | PyMuPDF 1.27.x | — | **AGPL-3.0** — optional `[pymupdf]` extra only; the MIT core defaults to pypdf (BSD) and never imports PyMuPDF. Installing the extra brings AGPL into your environment (see NOTICE). |
-| pypdf 5.9.x | Python 3.14 | BSD-3-Clause, pure-Python — default PDF text engine in the core. |
+| pypdf 6.14.x | Python 3.14 | BSD-3-Clause, pure-Python — default PDF text engine in the core. |
 ## Sources
 - PyPI JSON API — verified current versions: pydantic-ai 1.106.0, langgraph 1.2.4, docling 2.97.0, chromadb 1.5.9, lancedb 0.33.0, sentence-transformers 5.5.1, fastapi 0.136.3, streamlit 1.58.0, reflex 0.9.4, pymupdf 1.27.2.3 (HIGH)
 - [Pydantic AI — OpenAI/Ollama models docs](https://pydantic.dev/docs/ai/models/openai/) — local OpenAI-compatible config, OpenAIProvider base_url pattern (HIGH)

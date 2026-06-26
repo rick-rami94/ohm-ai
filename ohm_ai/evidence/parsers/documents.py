@@ -168,9 +168,7 @@ def _docling_extract(path: Path) -> list[dict]:
         page_number = _docling_page_no(text_item)
         paragraph_index = per_page_counter.get(page_number, 0)
         per_page_counter[page_number] = paragraph_index + 1
-        blocks.append(
-            {"page": page_number, "paragraph_index": paragraph_index, "text": content}
-        )
+        blocks.append({"page": page_number, "paragraph_index": paragraph_index, "text": content})
     return blocks
 
 

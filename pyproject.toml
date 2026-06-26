@@ -7,7 +7,7 @@ requires-python = ">=3.14"
 # All pinned to the versions verified in 02-RESEARCH Standard Stack. These all have
 # Python 3.14 / macOS x86_64 wheels (pymupdf abi3, pandas/lxml cp314, rest pure-Python).
 dependencies = [
-    "pypdf==5.9.0",
+    "pypdf>=6.13.3,<7",
     "ciscoconfparse2==0.9.18",
     "pandas==3.0.3",
     "openpyxl==3.1.5",
@@ -52,6 +52,10 @@ dev = [
     "ruff",
     "pytest",
     "pytest-asyncio",
+    "pytest-cov",
+    "mypy",
+    "bandit",
+    "pip-audit",
 ]
 
 [build-system]
@@ -76,3 +80,11 @@ ignore = ["S101"]  # allow asserts (tests need them)
 
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["S101", "S105", "S106"]
+
+[tool.mypy]
+python_version = "3.14"
+files = ["ohm_ai"]
+ignore_missing_imports = true   # pandas/lxml/ciscoconfparse2/fitz have no/partial stubs
+# Optional-extra imports (docling/rapidocr) make per-env ignore usage vary, so don't fail on it.
+warn_unused_ignores = false
+check_untyped_defs = true

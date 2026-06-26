@@ -85,9 +85,8 @@ def _parse_requirements(seed_dir: Path) -> list[Requirement]:
                     part=rec["part"],
                     edition=edition,
                     rubric=rec.get("rubric", ""),
-                    source_ref=rec.get("source_ref") or _default_source_ref(
-                        framework, rec["control_id"]
-                    ),
+                    source_ref=rec.get("source_ref")
+                    or _default_source_ref(framework, rec["control_id"]),
                     cross_refs=list(rec.get("cross_refs", [])),
                     function=rec.get("function"),
                     category=rec.get("category"),
@@ -124,9 +123,7 @@ def _parse_crosswalk(seed_dir: Path) -> list[CrosswalkEdge]:
     return rows
 
 
-def _referenced_csf_ids(
-    requirements: list[Requirement], edges: list[CrosswalkEdge]
-) -> set[str]:
+def _referenced_csf_ids(requirements: list[Requirement], edges: list[CrosswalkEdge]) -> set[str]:
     """Every CSF id referenced anywhere (catalog CSF records + crosswalk CSF endpoints)."""
     ids: set[str] = set()
     for r in requirements:
@@ -191,12 +188,12 @@ def build(
     SQLModel.metadata.create_all(engine)
 
     with Session(engine) as session:
-        for row in requirements:
-            session.add(row)
-        for row in edges:
-            session.add(row)
-        for row in versions:
-            session.add(row)
+        for req in requirements:
+            session.add(req)
+        for edge in edges:
+            session.add(edge)
+        for ver in versions:
+            session.add(ver)
         session.commit()
     engine.dispose()
 
