@@ -1,0 +1,11 @@
+Device Name,IP Addr,Type,Vendor,Zone,Crit,Notes
+PLC-RAW-01,10.20.1.11,PLC,Allen-Bradley,Level1-RawWater,High,raw water intake controller
+PLC-FILT-02,10.20.1.12,PLC,Siemens,Level1-Filtration,High,filtration train controller
+PLC-CHEM-03,10.20.1.13,PLC,Allen-Bradley,Level1-Chemical,High,chemical dosing controller
+RTU-WELL-04,10.20.1.21,RTU,SEL,Level1-Wells,High,remote well field RTU
+HMI-OPS-01,10.20.2.31,HMI,Wonderware,Level2-Control,Medium,primary operator workstation
+HMI-OPS-02,10.20.2.32,HMI,Wonderware,Level2-Control,Medium,backup operator workstation
+HIST-01,10.20.2.40,Historian,OSIsoft PI,Level2-Control,High,process historian
+EWS-01,10.20.2.50,Engineering Workstation,Dell,Level2-Control,High,engineering workstation
+SW-OT-CORE,10.20.0.1,Switch,Cisco,Level2-Control,High,OT core switch
+FW-ITOT-01,10.20.0.254,Firewall,Cisco ASA,DMZ,High,IT/OT boundary firewall
