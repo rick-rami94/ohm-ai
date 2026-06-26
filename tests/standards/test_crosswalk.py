@@ -14,12 +14,12 @@ def test_to_800_53_returns_provenance_bearing_edges(catalog_db: Path) -> None:
     for e in edges:
         assert e.source_id == "PR.AA-01"
         assert e.source_framework == "CSF"
-        assert e.target_id                               # target present
+        assert e.target_id  # target present
         assert e.target_framework == "SP800-53"
-        assert e.source                                  # D-06 provenance
-        assert e.target_doc_version == "Rev 5"           # D-06 final target version
+        assert e.source  # D-06 provenance
+        assert e.target_doc_version == "Rev 5"  # D-06 final target version
         assert isinstance(e.relationship, Relationship)  # D-13 typed NIST-OLIR relationship
-        assert isinstance(e.bridged_from_1_1, bool)      # D-06 bridge lineage flag
+        assert isinstance(e.bridged_from_1_1, bool)  # D-06 bridge lineage flag
 
 
 def test_to_800_53_is_many_to_many(catalog_db: Path) -> None:
@@ -60,9 +60,7 @@ def test_bridged_from_1_1_edge_present(catalog_db: Path) -> None:
 def test_resolver_is_deterministic(catalog_db: Path) -> None:
     a = to_800_53("PR.AA-01", db_path=catalog_db)
     b = to_800_53("PR.AA-01", db_path=catalog_db)
-    assert [(e.target_id, e.relationship) for e in a] == [
-        (e.target_id, e.relationship) for e in b
-    ]
+    assert [(e.target_id, e.relationship) for e in a] == [(e.target_id, e.relationship) for e in b]
 
 
 def test_unmapped_id_returns_empty(catalog_db: Path) -> None:

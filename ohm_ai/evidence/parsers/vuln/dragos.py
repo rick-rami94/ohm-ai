@@ -72,7 +72,7 @@ def _normalize_last_seen(value: object, raw: dict) -> None:
     try:
         parsed = date_parser.parse(str(value))
         raw[f"{F_LAST_SEEN}_normalized"] = parsed.isoformat()
-    except (ValueError, OverflowError):
+    except ValueError, OverflowError:
         # keep the verbatim value in raw; don't fail the whole record on a bad date
         raw[f"{F_LAST_SEEN}_normalized"] = None
 

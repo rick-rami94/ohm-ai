@@ -38,8 +38,7 @@ def get_parser(evidence_type: str) -> Parser:
         return _REGISTRY[evidence_type]
     except KeyError as exc:
         raise UnknownEvidenceTypeError(
-            f"No parser registered for evidence_type {evidence_type!r}. "
-            f"Refusing to silently skip."
+            f"No parser registered for evidence_type {evidence_type!r}. Refusing to silently skip."
         ) from exc
 
 

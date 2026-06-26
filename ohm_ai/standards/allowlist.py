@@ -41,8 +41,7 @@ def gate_csf_ids(referenced_ids: set[str], allowlist: set[str]) -> None:
     """
     if not any(i.startswith("GV.") for i in allowlist):
         raise ValueError(
-            "GOVERN function (GV.*) missing from CSF allow-list — "
-            "wrong or withdrawn CSF 1.1 export"
+            "GOVERN function (GV.*) missing from CSF allow-list — wrong or withdrawn CSF 1.1 export"
         )
     stray = referenced_ids - allowlist
     if stray:

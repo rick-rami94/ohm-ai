@@ -84,28 +84,28 @@ def test_no_withdrawn_1_1_ids_in_allowlist() -> None:
 
 def test_load_returns_real_set() -> None:
     allowlist = load_csf_allowlist(DEFAULT_ALLOWLIST_PATH)
-    assert "PR.AA-01" in allowlist          # a known CSF 2.0 id
+    assert "PR.AA-01" in allowlist  # a known CSF 2.0 id
     assert any(i.startswith("GV.") for i in allowlist)  # GOVERN present
 
 
 def test_in_list_ids_pass() -> None:
     allowlist = load_csf_allowlist(DEFAULT_ALLOWLIST_PATH)
     in_list = {i for i in allowlist if i.startswith(("PR.", "GV."))}
-    gate_csf_ids(in_list, allowlist)        # must not raise
+    gate_csf_ids(in_list, allowlist)  # must not raise
 
 
 @pytest.mark.parametrize("withdrawn_id", WITHDRAWN_1_1_IDS)
 def test_planted_withdrawn_1_1_id_is_rejected(withdrawn_id: str) -> None:
     """LOAD-BEARING: a withdrawn CSF 1.1 id must trip the gate (ID.GV-01 / PR.AC-01)."""
     allowlist = load_csf_allowlist(DEFAULT_ALLOWLIST_PATH)
-    assert withdrawn_id not in allowlist    # the allow-list is de-withdrawn
+    assert withdrawn_id not in allowlist  # the allow-list is de-withdrawn
     with pytest.raises(ValueError, match="Non-CSF-2.0"):
         gate_csf_ids({withdrawn_id}, allowlist)
 
 
 def test_gate_raises_when_govern_absent() -> None:
     """A doctored allow-list with no GOVERN (GV.*) id must be rejected (CSF 1.1 export)."""
-    doctored = {"PR.AA-01", "ID.AM-01"}     # no GV.* -> looks like a CSF 1.1 export
+    doctored = {"PR.AA-01", "ID.AM-01"}  # no GV.* -> looks like a CSF 1.1 export
     with pytest.raises(ValueError, match="GOVERN"):
         gate_csf_ids({"PR.AA-01"}, doctored)
 

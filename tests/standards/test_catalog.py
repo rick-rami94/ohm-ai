@@ -20,10 +20,10 @@ def test_get_requirement_returns_record_with_metadata(catalog_db: Path) -> None:
     assert req is not None
     assert req.control_id == "SC-7"
     assert req.framework == "SP800-53"
-    assert req.edition == "SP 800-53 Rev 5"           # D-03/D-09 edition populated
-    assert req.control_family == "SC"                  # 800-53 framework-specific field
+    assert req.edition == "SP 800-53 Rev 5"  # D-03/D-09 edition populated
+    assert req.control_family == "SC"  # 800-53 framework-specific field
     assert req.baseline == ["low", "moderate", "high"]  # 800-53B baseline membership
-    assert req.ot_overlay is True                      # SP 800-82 OT overlay touches SC-7
+    assert req.ot_overlay is True  # SP 800-82 OT overlay touches SC-7
 
 
 def test_get_requirement_missing_returns_none(catalog_db: Path) -> None:

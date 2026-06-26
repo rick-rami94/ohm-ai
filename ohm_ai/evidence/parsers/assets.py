@@ -138,9 +138,7 @@ def load_assets(path: str | Path) -> tuple[pd.DataFrame, ColumnMapping]:
     except UnknownSchemaError:
         raise
     except Exception as exc:  # unreadable bytes / corrupt workbook -> fail loud
-        raise UnknownSchemaError(
-            f"could not read asset inventory {p.name!r}: {exc}"
-        ) from exc
+        raise UnknownSchemaError(f"could not read asset inventory {p.name!r}: {exc}") from exc
 
     if df.shape[1] == 0 or df.shape[0] == 0:
         raise UnknownSchemaError(

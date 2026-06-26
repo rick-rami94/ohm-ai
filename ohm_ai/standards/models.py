@@ -61,10 +61,10 @@ class Requirement(SQLModel, table=True):
     id: int | None = Field(default=None, primary_key=True)
 
     # Stable identity + provenance metadata (D-03 / D-09).
-    control_id: str = Field(index=True)          # e.g. "AC-2", "SC-7", "GV.OC-01", "PR.IR-01"
-    framework: str = Field(index=True)           # "CSF" | "SP800-53"
-    part: str                                    # human-readable part/section label
-    edition: str                                 # e.g. "CSF 2.0", "SP 800-53 Rev 5"
+    control_id: str = Field(index=True)  # e.g. "AC-2", "SC-7", "GV.OC-01", "PR.IR-01"
+    framework: str = Field(index=True)  # "CSF" | "SP800-53"
+    part: str  # human-readable part/section label
+    edition: str  # e.g. "CSF 2.0", "SP 800-53 Rev 5"
 
     # Authored assessment rubric (D-02): an authored paraphrase of the control's intent.
     rubric: str = Field(default="")
@@ -77,8 +77,8 @@ class Requirement(SQLModel, table=True):
     cross_refs: list[str] = Field(default_factory=list, sa_column=Column(JSON))
 
     # --- CSF-specific fields (required for CSF rows). ---
-    function: str | None = Field(default=None)        # GOVERN/IDENTIFY/PROTECT/...
-    category: str | None = Field(default=None)        # CSF category id, e.g. "PR.IR"
+    function: str | None = Field(default=None)  # GOVERN/IDENTIFY/PROTECT/...
+    category: str | None = Field(default=None)  # CSF category id, e.g. "PR.IR"
 
     # --- SP 800-53-specific fields. ---
     # control_family: 800-53 family code (AC/AU/CM/CP/IR/SC/SI/PE/PM/RA/CA/...).
@@ -101,13 +101,13 @@ class CrosswalkEdge(SQLModel, table=True):
 
     id: int | None = Field(default=None, primary_key=True)
 
-    source_id: str = Field(index=True)        # e.g. CSF subcategory "PR.IR-01"
-    source_framework: str                     # "CSF" | "SP800-53"
-    target_id: str = Field(index=True)        # e.g. 800-53 control "SC-7"
-    target_framework: str                     # "SP800-53" | "CSF"
+    source_id: str = Field(index=True)  # e.g. CSF subcategory "PR.IR-01"
+    source_framework: str  # "CSF" | "SP800-53"
+    target_id: str = Field(index=True)  # e.g. 800-53 control "SC-7"
+    target_framework: str  # "SP800-53" | "CSF"
 
-    relationship: Relationship                # NIST OLIR relationship type (D-13)
-    rationale: str                            # authored rationale (D-13)
+    relationship: Relationship  # NIST OLIR relationship type (D-13)
+    rationale: str  # authored rationale (D-13)
 
     # Provenance lineage (D-06).
     # source: "OLIR" | "CSF-2.0-informative-reference" | "assessor-authored".
@@ -124,6 +124,6 @@ class DatasetVersion(SQLModel, table=True):
     """Dataset-level bumpable version row (D-09)."""
 
     id: int | None = Field(default=None, primary_key=True)
-    dataset: str = Field(index=True)          # "catalog" | "crosswalk"
-    version: str                              # semver string, e.g. "0.1.0"
-    built_from_seed_hash: str                 # sha256 of the seed inputs (provenance)
+    dataset: str = Field(index=True)  # "catalog" | "crosswalk"
+    version: str  # semver string, e.g. "0.1.0"
+    built_from_seed_hash: str  # sha256 of the seed inputs (provenance)

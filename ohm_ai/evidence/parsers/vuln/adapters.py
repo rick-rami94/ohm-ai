@@ -17,8 +17,8 @@ real/sanitized sample. No edits to dispatch logic beyond the adapter list.
 
 from __future__ import annotations
 
-from abc import ABC, abstractmethod
 from pathlib import Path
+from typing import Protocol, runtime_checkable
 
 from ohm_ai.evidence.model import EvidenceItem
 from ohm_ai.evidence.parsers.vuln.claroty import ClarotyAdapter
@@ -27,21 +27,26 @@ from ohm_ai.evidence.parsers.vuln.nessus import parse_nessus
 from ohm_ai.evidence.parsers.vuln.tenable_ot import TenableOtAdapter
 
 
-class VulnAdapter(ABC):
-    """Interface every vendor adapter implements."""
+@runtime_checkable
+class VulnAdapter(Protocol):
+    """Structural interface every vendor adapter implements.
+
+    A Protocol (not a nominal base class) so vendor adapters in their own modules satisfy it
+    by shape — without importing this module and creating a circular dependency.
+    """
 
     source_tool: str
 
-    @abstractmethod
     def can_handle(self, path: Path, head: bytes) -> bool:
         """Cheap sniff: does this adapter claim the file? (extension + content head)."""
+        ...
 
-    @abstractmethod
     def parse(self, path: Path, engagement_id: str) -> list[EvidenceItem]:
         """Parse the file into normalized EvidenceItems (or raise UnknownSchemaError)."""
+        ...
 
 
-class NessusAdapter(VulnAdapter):
+class NessusAdapter:
     """Fully-proven Nessus v2 ``.nessus`` adapter — delegates to ``parse_nessus``."""
 
     source_tool = "nessus"

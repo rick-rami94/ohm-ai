@@ -51,9 +51,7 @@ def test_parse_xlsx_matches_csv_and_golden(
     xlsx_items = parse_assets(XLSX_PATH, ENG)
 
     # engine parity: CSV and XLSX normalize to the same Asset payloads
-    assert [_payload_dict(i) for i in xlsx_items] == [
-        _payload_dict(i) for i in csv_items
-    ]
+    assert [_payload_dict(i) for i in xlsx_items] == [_payload_dict(i) for i in csv_items]
     for item, exp in zip(xlsx_items, expected["assets"], strict=True):
         assert _payload_dict(item) == exp["payload"]
         assert item.provenance.span.row == exp["row"]
