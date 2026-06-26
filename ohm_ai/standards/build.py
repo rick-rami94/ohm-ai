@@ -37,10 +37,8 @@ CROSSWALK_DATASET_VERSION = "0.1.0"
 
 # YAML catalog seed files (the crosswalk is CSV, handled separately).
 _CATALOG_SEED_FILES = (
-    "62443_3_3.yaml",
-    "62443_3_2.yaml",
-    "62443_2_1.yaml",
     "nist_csf_2_0.yaml",
+    "nist_sp_800_53_r5.yaml",
 )
 
 
@@ -56,6 +54,19 @@ def _seed_hash(seed_dir: Path, allowlist_path: Path) -> str:
         h.update(p.read_bytes())
         h.update(b"\0")
     return h.hexdigest()
+
+
+def _default_source_ref(framework: str, control_id: str) -> str:
+    """Public NIST citation when a seed row omits an explicit ``source_ref``.
+
+    All catalog content is NIST public-domain (ADR-001), so every record can cite its
+    public source. CSF rows default to the CSF 2.0 element id; 800-53 rows to the §control.
+    """
+    if framework == "CSF":
+        return f"NIST CSF 2.0 {control_id}"
+    if framework == "SP800-53":
+        return f"NIST SP 800-53 Rev 5 §{control_id}"
+    return f"NIST {framework} {control_id}"
 
 
 def _parse_requirements(seed_dir: Path) -> list[Requirement]:
@@ -74,13 +85,16 @@ def _parse_requirements(seed_dir: Path) -> list[Requirement]:
                     part=rec["part"],
                     edition=edition,
                     rubric=rec.get("rubric", ""),
+                    source_ref=rec.get("source_ref") or _default_source_ref(
+                        framework, rec["control_id"]
+                    ),
                     cross_refs=list(rec.get("cross_refs", [])),
-                    sl_applicability=rec.get("sl_applicability"),
                     function=rec.get("function"),
                     category=rec.get("category"),
-                    maturity_level=rec.get("maturity_level"),
-                    sl_t=rec.get("sl_t"),
-                    verbatim_source_ref=rec.get("verbatim_source_ref"),
+                    control_family=rec.get("control_family"),
+                    baseline=rec.get("baseline"),
+                    ot_overlay=bool(rec.get("ot_overlay", False)),
+                    ot_tailoring=rec.get("ot_tailoring"),
                 )
             )
     return rows
@@ -95,15 +109,16 @@ def _parse_crosswalk(seed_dir: Path) -> list[CrosswalkEdge]:
         for rec in reader:
             rows.append(
                 CrosswalkEdge(
-                    native_id=rec["native_id"],
-                    native_framework=rec["native_framework"],
-                    csf_id=rec["csf_id"],
+                    source_id=rec["source_id"],
+                    source_framework=rec["source_framework"],
+                    target_id=rec["target_id"],
+                    target_framework=rec["target_framework"],
                     relationship=Relationship(rec["relationship"]),
                     rationale=rec["rationale"],
                     source=rec["source"],
-                    original_target_version=rec["original_target_version"],
+                    source_doc_version=rec["source_doc_version"],
                     bridged_from_1_1=str(rec["bridged_from_1_1"]).strip().lower() == "true",
-                    csf_version=rec.get("csf_version", "2.0"),
+                    target_doc_version=rec.get("target_doc_version", "Rev 5"),
                 )
             )
     return rows
@@ -112,13 +127,16 @@ def _parse_crosswalk(seed_dir: Path) -> list[CrosswalkEdge]:
 def _referenced_csf_ids(
     requirements: list[Requirement], edges: list[CrosswalkEdge]
 ) -> set[str]:
-    """Every CSF id referenced anywhere (catalog CSF records + crosswalk targets)."""
+    """Every CSF id referenced anywhere (catalog CSF records + crosswalk CSF endpoints)."""
     ids: set[str] = set()
     for r in requirements:
         if r.framework == "CSF":
             ids.add(r.control_id)
     for e in edges:
-        ids.add(e.csf_id)
+        if e.source_framework == "CSF":
+            ids.add(e.source_id)
+        if e.target_framework == "CSF":
+            ids.add(e.target_id)
     return ids
 
 
@@ -150,7 +168,7 @@ def build(
 
     # --- Stable sort order (D-08 determinism). No timestamps embedded in rows. ---
     requirements.sort(key=lambda r: (r.framework, r.control_id))
-    edges.sort(key=lambda e: (e.native_id, e.csf_id, e.relationship.value))
+    edges.sort(key=lambda e: (e.source_id, e.target_id, e.relationship.value))
 
     seed_hash = _seed_hash(seed_dir, allowlist_path)
     versions = [

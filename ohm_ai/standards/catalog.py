@@ -34,7 +34,7 @@ def list_by_framework(
     """Return all requirement records for a framework, ordered by control id.
 
     Matches either the record ``framework`` discriminator (e.g. ``"CSF"``,
-    ``"62443-3-3"``) OR its ``edition`` (e.g. ``"CSF 2.0"``, ``"62443-3-3:2013"``), so
+    ``"SP800-53"``) OR its ``edition`` (e.g. ``"CSF 2.0"``, ``"SP 800-53 Rev 5"``), so
     callers may pass the versioned edition string. Both ``list_by_framework("CSF")`` and
     ``list_by_framework("CSF 2.0")`` therefore resolve the full CSF 2.0 catalog (D-09).
     """

@@ -1,7 +1,7 @@
-"""SC1 / STD-01 — catalog query returns structured records for all four frameworks.
+"""SC1 / STD-01 — catalog query returns structured NIST records for both frameworks.
 
-Also SC2 / STD-02 — ``test_no_verbatim_62443`` structurally blocks verbatim 62443 text
-and asserts the ``verbatim_source_ref`` Phase-4 seam is present and empty.
+Also SC2 / STD-02 — every control carries an authored rubric paraphrase + a public NIST
+``source_ref`` citation (all NIST content is US public-domain; ADR-001).
 """
 
 from __future__ import annotations
@@ -11,22 +11,23 @@ from pathlib import Path
 import pytest
 
 from ohm_ai.standards.catalog import get_requirement, list_by_framework
-from ohm_ai.standards.models import Requirement
 
-ALL_FRAMEWORKS = ["62443-3-3", "62443-3-2", "62443-2-1", "CSF"]
+ALL_FRAMEWORKS = ["CSF", "SP800-53"]
 
 
 def test_get_requirement_returns_record_with_metadata(catalog_db: Path) -> None:
-    req = get_requirement("SR 1.1", db_path=catalog_db)
+    req = get_requirement("SC-7", db_path=catalog_db)
     assert req is not None
-    assert req.control_id == "SR 1.1"
-    assert req.framework == "62443-3-3"
-    assert req.edition == "62443-3-3:2013"          # D-03/D-09 edition populated
-    assert req.sl_applicability == [1, 2, 3, 4]      # -3-3 framework-specific field
+    assert req.control_id == "SC-7"
+    assert req.framework == "SP800-53"
+    assert req.edition == "SP 800-53 Rev 5"           # D-03/D-09 edition populated
+    assert req.control_family == "SC"                  # 800-53 framework-specific field
+    assert req.baseline == ["low", "moderate", "high"]  # 800-53B baseline membership
+    assert req.ot_overlay is True                      # SP 800-82 OT overlay touches SC-7
 
 
 def test_get_requirement_missing_returns_none(catalog_db: Path) -> None:
-    assert get_requirement("NOPE 9.9", db_path=catalog_db) is None
+    assert get_requirement("NOPE-99", db_path=catalog_db) is None
 
 
 @pytest.mark.parametrize("framework", ALL_FRAMEWORKS)
@@ -51,56 +52,28 @@ def test_csf_records_carry_function_and_category(catalog_db: Path) -> None:
         assert r.category, f"{r.control_id} missing CSF category"
 
 
-def test_maturity_and_sl_fields_populated(catalog_db: Path) -> None:
-    spe = get_requirement("SPE 1.1", db_path=catalog_db)
-    assert spe is not None and spe.maturity_level is not None   # -2-1 maturity
-    sr = get_requirement("SR 1.1", db_path=catalog_db)
-    assert sr is not None and sr.sl_applicability                # -3-3 SL applicability
+def test_800_53_records_carry_family_and_overlay(catalog_db: Path) -> None:
+    controls = list_by_framework("SP800-53", db_path=catalog_db)
+    assert controls
+    for r in controls:
+        assert r.control_family, f"{r.control_id} missing 800-53 control family"
+        assert isinstance(r.ot_overlay, bool)
+    # At least one control is flagged with the SP 800-82 OT overlay + a tailoring note.
+    overlaid = [r for r in controls if r.ot_overlay]
+    assert overlaid, "expected >=1 control flagged with the 800-82 OT overlay"
+    assert all(r.ot_tailoring for r in overlaid), "OT-overlaid controls must carry a tailoring note"
 
 
-def test_3_2_records_carry_sl_t_slot(catalog_db: Path) -> None:
-    # -3-2 framework-specific field (D-03): every record exposes the sl_t slot, and the
-    # SL-T-determining workflow step (ZCR 5) carries a concrete target SL.
-    rows = list_by_framework("62443-3-2", db_path=catalog_db)
-    assert rows
-    for r in rows:
-        assert hasattr(r, "sl_t")  # slot present on every -3-2 record
-    zcr5 = get_requirement("ZCR 5", db_path=catalog_db)
-    assert zcr5 is not None and zcr5.sl_t is not None and zcr5.sl_t in (1, 2, 3, 4)
+def test_baseline_is_subset_of_low_moderate_high(catalog_db: Path) -> None:
+    valid = {"low", "moderate", "high"}
+    for r in list_by_framework("SP800-53", db_path=catalog_db):
+        if r.baseline is not None:
+            assert set(r.baseline) <= valid, f"{r.control_id} has an invalid baseline value"
 
 
-# --- SC2 / STD-02: zero verbatim 62443 text + verbatim_source_ref seam ---
-
-# Representative verbatim phrasing from the actual IEC 62443 standards. NONE of these
-# may appear in any 62443-framework rubric — the repo ships only Rick-authored paraphrase.
-VERBATIM_62443_DENYLIST = [
-    "The control system shall provide the capability to",  # canonical 62443-3-3 SR stem
-    "uniquely identify and authenticate all human users",
-    "Requirement Enhancement",
-    "establish and maintain an industrial automation and control system",
-]
-
-_62443_FRAMEWORKS = ["62443-3-3", "62443-3-2", "62443-2-1"]
-
-
-def test_no_verbatim_62443(catalog_db: Path) -> None:
-    for framework in _62443_FRAMEWORKS:
+def test_every_record_has_a_public_source_ref(catalog_db: Path) -> None:
+    # SC2 / STD-02: NIST public-domain content cites its public source (no copyright seam).
+    for framework in ALL_FRAMEWORKS:
         for r in list_by_framework(framework, db_path=catalog_db):
-            text = (r.rubric or "")
-            # 62443 rubric is freshly-authored placeholder (or empty), never verbatim.
-            for phrase in VERBATIM_62443_DENYLIST:
-                assert phrase.lower() not in text.lower(), (
-                    f"verbatim 62443 phrase found in {r.control_id}: {phrase!r}"
-                )
-            # Phase-1 fixtures carry the explicit PLACEHOLDER marker (or are empty).
-            assert text == "" or "PLACEHOLDER" in text, (
-                f"{r.control_id} rubric is neither empty nor marked PLACEHOLDER"
-            )
-
-
-def test_verbatim_source_ref_seam_present_and_empty(catalog_db: Path) -> None:
-    # The Phase-4 bring-your-own-licensed-copy seam exists on the model and is empty now.
-    assert "verbatim_source_ref" in Requirement.model_fields
-    for framework in _62443_FRAMEWORKS:
-        for r in list_by_framework(framework, db_path=catalog_db):
-            assert r.verbatim_source_ref is None
+            assert r.source_ref, f"{r.control_id} missing a public NIST source_ref"
+            assert "NIST" in r.source_ref

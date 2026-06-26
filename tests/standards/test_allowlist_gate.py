@@ -118,13 +118,13 @@ def test_build_rejects_seed_referencing_withdrawn_id(tmp_path, catalog_db) -> No
     seed_dir = tmp_path / "seeds"
     seed_dir.mkdir()
     src = DEFAULT_ALLOWLIST_PATH.parent.parent / "seeds"
-    for name in ("62443_3_3.yaml", "62443_3_2.yaml", "62443_2_1.yaml", "nist_csf_2_0.yaml"):
+    for name in ("nist_csf_2_0.yaml", "nist_sp_800_53_r5.yaml"):
         (seed_dir / name).write_text((src / name).read_text(encoding="utf-8"), encoding="utf-8")
-    # Crosswalk that references the withdrawn 1.1 id ID.GV-01 -> gate must raise.
+    # Crosswalk whose CSF source endpoint is the withdrawn 1.1 id ID.GV-01 -> gate must raise.
     (seed_dir / "crosswalk.csv").write_text(
-        "native_id,native_framework,csf_id,relationship,rationale,source,"
-        "original_target_version,bridged_from_1_1,csf_version\n"
-        "SR 1.1,62443-3-3,ID.GV-01,related,planted withdrawn id,OLIR,CSF 1.1,true,2.0\n",
+        "source_id,source_framework,target_id,target_framework,relationship,rationale,source,"
+        "source_doc_version,bridged_from_1_1,target_doc_version\n"
+        "ID.GV-01,CSF,AC-2,SP800-53,subset_of,planted withdrawn id,OLIR,CSF 1.1,true,Rev 5\n",
         encoding="utf-8",
     )
     with pytest.raises(ValueError, match="Non-CSF-2.0"):

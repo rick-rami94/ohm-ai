@@ -1,0 +1,187 @@
+# NIST SP 800-53 Rev 5 — OT-relevant curated control subset (authored for Ohm AI v1).
+#
+# Source: NIST SP 800-53 Rev 5 (control catalog) + SP 800-53B (baselines) + SP 800-82
+# Rev 3 (OT overlay / tailoring guidance). All three are US-Government public-domain
+# (ADR-001), so storing control identifiers, family/baseline facts, and an authored
+# rubric paraphrase is unrestricted. `source_ref` cites the public NIST control.
+#
+# This is a deliberately CURATED subset (the families the 800-82 OT overlay emphasizes),
+# not the full ~1000-control catalog — enough to prove the catalog + crosswalk + the
+# Phase-4 network-segmentation vertical slice. The full import lands via
+# scripts/import_nist_800_53.py against the official NIST OSCAL release.
+#
+# `ot_overlay: true` marks controls SP 800-82 Rev 3 calls out for OT; `ot_tailoring`
+# is an authored note on the OT-specific consideration. `baseline` is 800-53B membership.
+framework: SP800-53
+edition: SP 800-53 Rev 5
+requirements:
+- control_id: AC-2
+  control_family: AC
+  part: Access Control — Account Management
+  baseline: [low, moderate, high]
+  ot_overlay: true
+  ot_tailoring: OT accounts include shared operator, vendor, and service accounts on HMIs/EWS; tie lifecycle to role changes and avoid disabling accounts needed for safety-critical operation.
+  source_ref: NIST SP 800-53 Rev 5 §AC-2
+  cross_refs: [IA-2, AC-3]
+  rubric: Establish, assign, manage, review, and remove information-system accounts so that only authorized identities hold access, with defined account types, owners, and removal triggers.
+- control_id: AC-3
+  control_family: AC
+  part: Access Control — Access Enforcement
+  baseline: [low, moderate, high]
+  ot_overlay: true
+  ot_tailoring: Enforce least-privilege access to control logic and setpoints; physical/role constraints often substitute for fine-grained logical enforcement on legacy OT devices.
+  source_ref: NIST SP 800-53 Rev 5 §AC-3
+  cross_refs: [AC-2]
+  rubric: Enforce approved authorizations for logical access to the system and its resources in accordance with applicable access-control policy.
+- control_id: AC-4
+  control_family: AC
+  part: Access Control — Information Flow Enforcement
+  baseline: [moderate, high]
+  ot_overlay: true
+  ot_tailoring: Govern the flows between OT zones (conduits) — IT/OT boundary, safety-system isolation, and unidirectional flows where dataflow direction is safety-relevant.
+  source_ref: NIST SP 800-53 Rev 5 §AC-4
+  cross_refs: [SC-7]
+  rubric: Control information flows within the system and between connected systems based on approved authorizations governing where and how data may move.
+- control_id: IA-2
+  control_family: IA
+  part: Identification and Authentication — Organizational Users
+  baseline: [low, moderate, high]
+  ot_overlay: true
+  ot_tailoring: Authenticate operators and remote vendors uniquely; compensating controls may be required where legacy OT components cannot support MFA.
+  source_ref: NIST SP 800-53 Rev 5 §IA-2
+  cross_refs: [AC-2]
+  rubric: Uniquely identify and authenticate organizational users and associate that identity with their actions on the system.
+- control_id: AU-2
+  control_family: AU
+  part: Audit and Accountability — Event Logging
+  baseline: [low, moderate, high]
+  ot_overlay: true
+  ot_tailoring: Log security-relevant OT events (config changes, setpoint writes, access) without degrading real-time controller performance; offload logs to a historian/SIEM.
+  source_ref: NIST SP 800-53 Rev 5 §AU-2
+  cross_refs: [AU-6, SI-4]
+  rubric: Identify the events the system must be capable of logging and the subset to be logged, in support of after-the-fact investigation.
+- control_id: AU-6
+  control_family: AU
+  part: Audit and Accountability — Audit Record Review, Analysis, and Reporting
+  baseline: [low, moderate, high]
+  ot_overlay: true
+  ot_tailoring: Correlate OT audit records with process anomalies; review cadence should reflect that OT incidents can have physical/safety consequences.
+  source_ref: NIST SP 800-53 Rev 5 §AU-6
+  cross_refs: [AU-2]
+  rubric: Review and analyze system audit records for indications of inappropriate or unusual activity and report findings to designated personnel.
+- control_id: CM-2
+  control_family: CM
+  part: Configuration Management — Baseline Configuration
+  baseline: [low, moderate, high]
+  ot_overlay: true
+  ot_tailoring: Maintain known-good baselines for PLC/RTU firmware and controller logic; baseline changes are often gated to maintenance windows.
+  source_ref: NIST SP 800-53 Rev 5 §CM-2
+  cross_refs: [CM-7]
+  rubric: Develop, document, and maintain a current baseline configuration of the system as a basis for future builds, releases, and changes.
+- control_id: CM-7
+  control_family: CM
+  part: Configuration Management — Least Functionality
+  baseline: [low, moderate, high]
+  ot_overlay: true
+  ot_tailoring: Disable unused ports, services, and protocols on OT assets (e.g., default web/management services on HMIs) while preserving required industrial protocols.
+  source_ref: NIST SP 800-53 Rev 5 §CM-7
+  cross_refs: [CM-2]
+  rubric: Configure the system to provide only mission-essential capabilities and prohibit or restrict the use of unnecessary functions, ports, protocols, and services.
+- control_id: CP-9
+  control_family: CP
+  part: Contingency Planning — System Backup
+  baseline: [low, moderate, high]
+  ot_overlay: true
+  ot_tailoring: Back up controller logic, configurations, and engineering project files; store offline copies to support recovery after a destructive or ransomware event.
+  source_ref: NIST SP 800-53 Rev 5 §CP-9
+  cross_refs: [CP-10]
+  rubric: Conduct and protect backups of system-level and user-level information at defined frequencies to enable recovery.
+- control_id: CP-10
+  control_family: CP
+  part: Contingency Planning — System Recovery and Reconstitution
+  baseline: [low, moderate, high]
+  ot_overlay: true
+  ot_tailoring: Validate that controllers and HMIs can be restored to a known-good safe state within recovery-time objectives that account for process restart constraints.
+  source_ref: NIST SP 800-53 Rev 5 §CP-10
+  cross_refs: [CP-9]
+  rubric: Provide for the recovery and reconstitution of the system to a known state after a disruption, compromise, or failure.
+- control_id: IR-4
+  control_family: IR
+  part: Incident Response — Incident Handling
+  baseline: [low, moderate, high]
+  ot_overlay: true
+  ot_tailoring: OT incident handling must coordinate with operations/safety; containment actions cannot compromise process safety or trip critical equipment uncontrolled.
+  source_ref: NIST SP 800-53 Rev 5 §IR-4
+  cross_refs: [IR-6]
+  rubric: Implement an incident-handling capability covering preparation, detection and analysis, containment, eradication, and recovery.
+- control_id: IR-6
+  control_family: IR
+  part: Incident Response — Incident Reporting
+  baseline: [low, moderate, high]
+  ot_overlay: true
+  ot_tailoring: Reporting paths should include OT engineering and, where applicable, sector regulators and safety authorities.
+  source_ref: NIST SP 800-53 Rev 5 §IR-6
+  cross_refs: [IR-4]
+  rubric: Require personnel to report suspected incidents within defined time frames and report incident information to designated authorities.
+- control_id: RA-5
+  control_family: RA
+  part: Risk Assessment — Vulnerability Monitoring and Scanning
+  baseline: [low, moderate, high]
+  ot_overlay: true
+  ot_tailoring: Active scanning can disrupt fragile OT devices — prefer passive monitoring, vendor advisories, and scanning in test environments or maintenance windows.
+  source_ref: NIST SP 800-53 Rev 5 §RA-5
+  cross_refs: [SI-4]
+  rubric: Monitor and scan for vulnerabilities in the system, and remediate or otherwise address legitimate vulnerabilities in accordance with risk.
+- control_id: SC-7
+  control_family: SC
+  part: System and Communications Protection — Boundary Protection
+  baseline: [low, moderate, high]
+  ot_overlay: true
+  ot_tailoring: Core OT segmentation control — partition IT/OT, segment OT into zones, and enforce a controlled DMZ/conduit at each boundary with default-deny.
+  source_ref: NIST SP 800-53 Rev 5 §SC-7
+  cross_refs: [AC-4, SC-5]
+  rubric: Monitor and control communications at external and key internal managed boundaries, and connect to external networks only through managed interfaces.
+- control_id: SC-5
+  control_family: SC
+  part: System and Communications Protection — Denial-of-Service Protection
+  baseline: [low, moderate, high]
+  ot_overlay: true
+  ot_tailoring: OT protocols are often intolerant of traffic floods; protect controllers from broadcast storms and resource exhaustion that can stall the process.
+  source_ref: NIST SP 800-53 Rev 5 §SC-5
+  cross_refs: [SC-7]
+  rubric: Protect against or limit the effects of denial-of-service events by employing defined safeguards.
+- control_id: SI-4
+  control_family: SI
+  part: System and Information Integrity — System Monitoring
+  baseline: [low, moderate, high]
+  ot_overlay: true
+  ot_tailoring: Favor passive OT-aware network monitoring (e.g., protocol-aware sensors) that detects anomalies without injecting traffic into the control network.
+  source_ref: NIST SP 800-53 Rev 5 §SI-4
+  cross_refs: [AU-6, RA-5]
+  rubric: Monitor the system to detect attacks, indicators of potential attacks, and unauthorized connections, and respond to detected events.
+- control_id: PE-3
+  control_family: PE
+  part: Physical and Environmental Protection — Physical Access Control
+  baseline: [low, moderate, high]
+  ot_overlay: true
+  ot_tailoring: Physical access to control rooms, panels, and field cabinets is a primary OT safeguard where logical controls on legacy devices are limited.
+  source_ref: NIST SP 800-53 Rev 5 §PE-3
+  cross_refs: []
+  rubric: Enforce physical access authorizations at entry points to facilities and areas housing the system, and control ingress and egress.
+- control_id: CA-3
+  control_family: CA
+  part: Assessment, Authorization, and Monitoring — Information Exchange
+  baseline: [low, moderate, high]
+  ot_overlay: true
+  ot_tailoring: Document and authorize every IT/OT and external interconnection (vendor remote access, historian replication) with the security characteristics of each conduit.
+  source_ref: NIST SP 800-53 Rev 5 §CA-3
+  cross_refs: [SC-7, AC-4]
+  rubric: Approve and manage the exchange of information between the system and other systems, documenting interface characteristics and security requirements.
+- control_id: PM-9
+  control_family: PM
+  part: Program Management — Risk Management Strategy
+  ot_overlay: false
+  ot_tailoring: Organization-wide; the risk strategy should explicitly account for OT consequence severity (safety, environmental, availability) alongside confidentiality.
+  source_ref: NIST SP 800-53 Rev 5 §PM-9
+  cross_refs: [RA-5]
+  rubric: Develop and maintain an organization-wide strategy for managing security and privacy risk, and review and update it to address changes.
