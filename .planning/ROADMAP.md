@@ -2,7 +2,7 @@
 
 ## Overview
 
-Ohm AI turns a pile of raw OT site evidence into a defensible, standards-mapped assessment without any client data leaving the assessor's machine. The build order is dictated by hard component dependencies and the project's existential risk (a confident-but-wrong signed assessment). Two non-retrofittable foundations come first: the standards-as-data + 62443<->CSF crosswalk catalog (with the bring-your-own-licensed-copy / authored-rubric copyright posture), and the traceability data model. Deterministic plumbing (evidence pipeline, scoring arithmetic, crosswalk resolution, report structure) is built and tested separately from the non-deterministic LLM reasoning layer. The grounding + citation-verification + eval-harness contract is proven in a single zones-and-conduits vertical slice (62443-3-3/-3-2 + CSF 2.0) before scaling to the remaining domains and frameworks. Async orchestration wraps the working pipeline, and the local web UI is built last on a stable backend contract.
+Ohm AI turns a pile of raw OT site evidence into a defensible, standards-mapped assessment without any client data leaving the assessor's machine. The build order is dictated by hard component dependencies and the project's existential risk (a confident-but-wrong signed assessment). Two non-retrofittable foundations come first: the standards-as-data + NIST CSF 2.0 ↔ SP 800-53 crosswalk catalog (sourced from official public-domain NIST OLIR mappings), and the traceability data model. The standards basis is **NIST-only** (CSF 2.0 + SP 800-53 Rev 5 with the SP 800-82 Rev 3 OT overlay, informed by SP 800-30) — all US public-domain, so no copyrighted-standards text is redistributed (see ADR-001). Deterministic plumbing (evidence pipeline, scoring arithmetic, crosswalk resolution, report structure) is built and tested separately from the non-deterministic LLM reasoning layer. The grounding + citation-verification + eval-harness contract is proven in a single network-segmentation & architecture vertical slice (NIST SP 800-82 Rev 3 + CSF 2.0 + 800-53) before scaling to the remaining domains. Async orchestration wraps the working pipeline, and the local web UI is built last on a stable backend contract.
 
 ## Phases
 
@@ -12,12 +12,12 @@ Ohm AI turns a pile of raw OT site evidence into a defensible, standards-mapped 
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: Standards-as-Data + Crosswalk Foundation** - Versioned 62443 + CSF 2.0 control catalog and deterministic crosswalk, with zero verbatim 62443 text shipped
+- [ ] **Phase 1: Standards-as-Data + Crosswalk Foundation** - Versioned NIST CSF 2.0 + SP 800-53 (with 800-82 OT overlay) control catalog and deterministic CSF↔800-53 crosswalk from official NIST OLIR mappings
 - [x] **Phase 2: Evidence Pipeline** - Deterministic ingest/parse/normalize of heterogeneous OT evidence into a common internal model (completed 2026-06-06)
 - [ ] **Phase 3: Traceability Data Model + Persistence** - SQLite schema linking finding -> evidence -> control -> score -> run manifest, with engagement isolation
-- [ ] **Phase 4: Zones & Conduits Vertical Slice (RAG + Grounded Agent + Eval Gate)** - One domain end-to-end proving retrieve -> grounded finding -> verified citation -> mini-report, with the eval harness as a release gate
-- [ ] **Phase 5: Remaining Domain Agents** - Replicate the proven pattern across all assessment domains and remaining frameworks (62443-3-3, -2-1, full CSF 2.0)
-- [ ] **Phase 6: Scoring Engine + Cross-Framework Projection** - Deterministic conformance/maturity scores, gap identification, and dual-framework finding projection
+- [ ] **Phase 4: Network Segmentation & Architecture Vertical Slice (RAG + Grounded Agent + Eval Gate)** - One domain end-to-end proving retrieve -> grounded finding -> verified citation -> mini-report, with the eval harness as a release gate
+- [ ] **Phase 5: Remaining Domain Agents** - Replicate the proven pattern across all assessment domains and the full NIST control set (CSF 2.0 functions + 800-53 families with 800-82 OT overlay)
+- [ ] **Phase 6: Scoring Engine + Cross-Framework Projection** - Deterministic conformance/maturity scores, gap identification, and dual-framework (CSF + 800-53) finding projection
 - [ ] **Phase 7: Report-Writer + Remediation Roadmap + Adjudication** - Human-in-the-loop adjudication gating narrative report, prioritized roadmap, and shareable export
 - [ ] **Phase 8: Async Job Orchestration + Progress** - Long-running assessments run as resumable async jobs with progress feedback
 - [ ] **Phase 9: Local Web UI** - HTMX/Jinja UI for the full create -> upload -> run -> review -> export workflow, all-local
@@ -25,20 +25,21 @@ Decimal phases appear between their surrounding integers in numeric order.
 ## Phase Details
 
 ### Phase 1: Standards-as-Data + Crosswalk Foundation
-**Goal**: A versioned, queryable control catalog for all four in-scope frameworks plus a deterministic 62443<->CSF 2.0 crosswalk that agents map findings against, shipping zero verbatim 62443 text.
+**Goal**: A versioned, queryable NIST control catalog (CSF 2.0 + SP 800-53 Rev 5 with the SP 800-82 Rev 3 OT overlay) plus a deterministic CSF 2.0 ↔ 800-53 crosswalk — sourced from official public-domain NIST OLIR mappings — that agents map findings against.
 **Mode:** mvp
 **Depends on**: Nothing (first phase)
 **Requirements**: STD-01, STD-02, STD-03, STD-04
 **Success Criteria** (what must be TRUE):
-  1. A code query returns structured requirement records for 62443-3-2, -3-3, -2-1, and NIST CSF 2.0 (stable IDs, authored rubric text, version/edition metadata)
-  2. The shipped artifact contains zero verbatim 62443 text; an assessor can point the tool at their own licensed 62443 copy as the verbatim-text source
-  3. A deterministic crosswalk call (not an LLM) projects a native control ID onto its counterpart framework IDs, with per-row provenance (source, csf_version)
+  1. A code query returns structured requirement records for NIST CSF 2.0 and SP 800-53 Rev 5 (stable IDs, authored rubric text, control family + baseline + OT-overlay flag, public NIST source citation, version/edition metadata)
+  2. All shipped standards content is NIST public-domain (no third-party copyrighted standards text); each control carries an authored rubric paraphrase + a public NIST source reference
+  3. A deterministic crosswalk call (not an LLM) projects a CSF subcategory onto its 800-53 controls (and vice versa) with per-row provenance and NIST OLIR relationship type
   4. Every emitted CSF subcategory ID validates against the official CSF 2.0 control list (GOVERN exists; no 1.1 phantom IDs)
-**Plans**: 4 plans
-- [x] 01-01-PLAN.md — Walking Skeleton: scaffold + models + deterministic seed->SQLite build + catalog query + bidirectional crosswalk resolver + CSF allow-list gate, proven end-to-end on a tiny fixture set (Wave 1)
+**Plans**: plans
+- [x] 01-01-PLAN.md — Walking Skeleton: scaffold + models + deterministic seed->SQLite build + catalog query + bidirectional crosswalk resolver + CSF allow-list gate, proven end-to-end on a tiny fixture set (Wave 1) *(62443 scaffolding superseded by ADR-001)*
 - [x] 01-02-PLAN.md — Full CSF 2.0 catalog (106 subcategories) + de-withdrawn 106-id allow-list builder/snapshot + hardened allow-list gate (Wave 2)
-- [x] 01-03-PLAN.md — 62443 ID-skeleton scaffolder + Rick's ID-confirm + authored rubric for -3-3/-3-2/-2-1 (zero verbatim) (Wave 2)
-- [ ] 01-04-PLAN.md — Full crosswalk: OLIR 1.1->2.0 bridge + ISAGCA cross-check + Rick-curated -3-2/-2-1 gaps + legal-read checkpoint (Wave 3)
+- [x] 01-03-PLAN.md — ~~62443 ID-skeleton scaffolder + authored rubric for -3-3/-3-2/-2-1~~ *(superseded/retired by ADR-001 NIST re-base)* (Wave 2)
+- [ ] 01-05-PLAN.md — NIST re-base / migration: drop 62443 seeds + scaffolder, generalize models (baseline/family/OT-overlay + OLIR-typed crosswalk), add curated SP 800-53 Rev 5 OT-relevant seed, retarget importer (Wave 3)
+- [ ] 01-04-PLAN.md — Full crosswalk on the NIST schema: CSF 2.0 ↔ 800-53 from official OLIR / CSF-2.0 informative-reference mappings + CSF 1.1→2.0 bridge for legacy refs (Wave 3, after 01-05)
 
 ### Phase 2: Evidence Pipeline
 **Goal**: Heterogeneous OT site evidence is ingested, parsed, and normalized into a common internal model that downstream agents read, with assessor confirmation gates where extraction is unreliable.
@@ -70,42 +71,42 @@ Decimal phases appear between their surrounding integers in numeric order.
   4. Vector and relational data are namespaced per engagement so one client's evidence can never leak into another's assessment
 **Plans**: TBD
 
-### Phase 4: Zones & Conduits Vertical Slice (RAG + Grounded Agent + Eval Gate)
-**Goal**: Prove the full retrieve -> judge -> structured-finding -> verified-citation -> score -> mini-report loop on local models for one domain (zones & conduits, 62443-3-3 + -3-2 + CSF 2.0), and stand up the eval harness as a release gate before any other domain runs.
+### Phase 4: Network Segmentation & Architecture Vertical Slice (RAG + Grounded Agent + Eval Gate)
+**Goal**: Prove the full retrieve -> judge -> structured-finding -> verified-citation -> score -> mini-report loop on local models for one domain (network segmentation & architecture, NIST SP 800-82 Rev 3 + CSF 2.0 + 800-53), and stand up the eval harness as a release gate before any other domain runs. The LLM sits behind an injectable client so the deterministic seams run key-free/offline in CI; the live eval runs on the local Ollama box.
 **Mode:** mvp
 **Depends on**: Phase 1, Phase 2, Phase 3
 **Requirements**: RAG-01, RAG-02, RAG-03, RAG-04, ASMT-04, ASMT-06
 **Success Criteria** (what must be TRUE):
-  1. The standards corpus is indexed into a local vector store with clause-aware chunking, and the zones & conduits agent produces findings grounded only in retrieved standards text (no open-book invention)
+  1. The standards corpus is indexed into a local vector store with clause-aware chunking, and the segmentation/architecture agent produces findings grounded only in retrieved standards text (no open-book invention)
   2. Every finding's citation is mechanically verified (cited clause exists and quoted text matches a retrieved chunk) and each finding carries evidence references, confidence, and source citations
   3. The agent emits an explicit "insufficient evidence" verdict instead of fabricating a conformance judgment when retrieval does not support a determination
-  4. Zones & conduits analysis emits structured findings mapped to IEC 62443-3-2 (zones, conduits, risk, target SLs) and a minimal one-domain report
+  4. Segmentation/architecture analysis emits structured findings mapped to NIST SP 800-82 Rev 3 guidance + CSF PR.IR / PR.AA / ID.AM-03 and the 800-53 SC-7 family (network segmentation, boundary protection, data flows), and a minimal one-domain report
   5. A gold-set eval harness measures hallucinated-citation and false-conformance rates and gates release (QUAL-04)
 **Plans**: TBD
 **UI hint**: yes
 
 ### Phase 5: Remaining Domain Agents
-**Goal**: Replicate the proven Phase 4 pattern across every assessment domain and the remaining frameworks, so the multi-agent assessment covers 62443-3-3 system requirements, 62443-2-1 program maturity, and all six CSF 2.0 functions including Govern.
+**Goal**: Replicate the proven Phase 4 pattern across every assessment domain and the full NIST control set, so the multi-agent assessment covers the SP 800-53 control families (with the 800-82 OT overlay) and all six CSF 2.0 functions including Govern.
 **Mode:** mvp
 **Depends on**: Phase 4
 **Requirements**: ASMT-01, ASMT-02, ASMT-03, ASMT-05
 **Success Criteria** (what must be TRUE):
-  1. Multiple domain agents (network/zones, access control, asset management, incident response, security program/governance) run under a deterministic orchestrator with typed handoffs and no cross-agent contradictions on shared evidence
-  2. Domain agents produce structured findings mapped to IEC 62443-3-3 system security requirements across SL 1-4
+  1. Multiple domain agents (network/segmentation, access control, asset management, incident response, security program/governance) run under a deterministic orchestrator with typed handoffs and no cross-agent contradictions on shared evidence
+  2. Domain agents produce structured findings mapped to NIST SP 800-53 Rev 5 controls with the SP 800-82 Rev 3 OT overlay applied
   3. Domain agents produce structured findings mapped to NIST CSF 2.0 subcategories across all six functions including Govern
-  4. The program/governance agent produces findings mapped to IEC 62443-2-1 maturity levels
+  4. The program/governance agent produces findings mapped to CSF 2.0 GOVERN and the 800-53 PM (program management) family
 **Plans**: TBD
 
 ### Phase 6: Scoring Engine + Cross-Framework Projection
-**Goal**: Deterministic aggregation of adjudication-ready findings into per-framework conformance/maturity scores with gap identification, projecting every finding onto both 62443 and CSF via the crosswalk.
+**Goal**: Deterministic aggregation of adjudication-ready findings into per-framework conformance/maturity scores with gap identification, projecting every finding onto both CSF 2.0 and 800-53 via the crosswalk.
 **Mode:** mvp
 **Depends on**: Phase 5, Phase 3 (uses crosswalk from Phase 1)
 **Requirements**: SCOR-01, SCOR-02, SCOR-04, SCOR-05
 **Success Criteria** (what must be TRUE):
   1. The tool computes conformance/maturity scores per framework deterministically (no LLM arithmetic) from findings, reproducibly across runs
   2. The tool identifies gaps (controls with no or partial conformance) to drive the remediation roadmap
-  3. 62443-3-3 security-level (SL 1-4) conformance is reported per zone
-  4. NIST CSF 2.0 maturity/tier is reported per function, and every finding carries both its native and crosswalk-projected framework IDs
+  3. NIST SP 800-53 control-baseline (Low/Moderate/High) conformance is reported, with the 800-82 OT overlay noted
+  4. NIST CSF 2.0 maturity/tier is reported per function, and every finding carries both its native and crosswalk-projected framework IDs (CSF + 800-53)
 **Plans**: TBD
 
 ### Phase 7: Report-Writer + Remediation Roadmap + Adjudication
@@ -152,10 +153,10 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> 9
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Standards-as-Data + Crosswalk Foundation | 3/4 | In Progress|  |
+| 1. Standards-as-Data + Crosswalk Foundation | 2/4 | In Progress (NIST re-base) |  |
 | 2. Evidence Pipeline | 6/6 | Complete   | 2026-06-06 |
 | 3. Traceability Data Model + Persistence | 0/TBD | Not started | - |
-| 4. Zones & Conduits Vertical Slice | 0/TBD | Not started | - |
+| 4. Network Segmentation & Architecture Vertical Slice | 0/TBD | Not started | - |
 | 5. Remaining Domain Agents | 0/TBD | Not started | - |
 | 6. Scoring Engine + Cross-Framework Projection | 0/TBD | Not started | - |
 | 7. Report-Writer + Remediation Roadmap + Adjudication | 0/TBD | Not started | - |

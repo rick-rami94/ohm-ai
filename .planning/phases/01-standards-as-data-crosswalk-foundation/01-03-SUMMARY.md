@@ -1,5 +1,9 @@
 # Plan 01-03 Summary — 62443 Breadth (SYNTHETIC MVP)
 
+> **⚠️ SUPERSEDED by ADR-001 (NIST re-base, 2026-06-25).** The 62443 seeds, scaffolder, and
+> crosswalk described here were retired when the standards layer moved to NIST-only. Kept as
+> historical record of what was built; see `.planning/decisions/ADR-001-nist-rebase.md` and plan 01-05.
+
 **Status:** Complete (synthetic data mode)
 **Requirements:** STD-01, STD-02
 **Mode:** Executed inline (`execute-phase --interactive`) with **synthetic data at the user's explicit request** — "make an MVP without my input, start with synthetic data."
