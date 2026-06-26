@@ -39,19 +39,21 @@ def _canonical_dump(db_path: Path) -> str:
                         r.edition,
                         r.part,
                         r.rubric,
+                        r.source_ref,
                         r.cross_refs,
-                        r.sl_applicability,
                         r.function,
                         r.category,
-                        r.maturity_level,
-                        r.verbatim_source_ref,
+                        r.control_family,
+                        r.baseline,
+                        r.ot_overlay,
+                        r.ot_tailoring,
                     )
                 )
             )
         edges = session.exec(
             select(CrosswalkEdge).order_by(
-                CrosswalkEdge.native_id,
-                CrosswalkEdge.csf_id,
+                CrosswalkEdge.source_id,
+                CrosswalkEdge.target_id,
                 CrosswalkEdge.relationship,
             )
         )
@@ -61,15 +63,16 @@ def _canonical_dump(db_path: Path) -> str:
                 + "|".join(
                     str(x)
                     for x in (
-                        e.native_id,
-                        e.native_framework,
-                        e.csf_id,
+                        e.source_id,
+                        e.source_framework,
+                        e.target_id,
+                        e.target_framework,
                         e.relationship,
                         e.rationale,
                         e.source,
-                        e.original_target_version,
+                        e.source_doc_version,
                         e.bridged_from_1_1,
-                        e.csf_version,
+                        e.target_doc_version,
                     )
                 )
             )

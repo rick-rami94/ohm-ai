@@ -1,6 +1,9 @@
-native_id,native_framework,csf_id,relationship,rationale,source,original_target_version,bridged_from_1_1,csf_version
-SR 1.1,62443-3-3,PR.AA-01,equivalent,"Human user identification & authentication maps directly to CSF identity/authentication management.",OLIR,CSF 1.1,true,2.0
-SR 1.1,62443-3-3,PR.DS-01,related,"Authenticated access is a precondition for protecting data-at-rest confidentiality.",assessor-authored,CSF 2.0,false,2.0
-SR 1.2,62443-3-3,PR.AA-01,partial,"Software/device authentication partially maps to CSF identity & credential management.",OLIR,CSF 1.1,true,2.0
-ZCR 5,62443-3-2,ID.RA-01,equivalent,"Detailed zone/conduit risk assessment maps to CSF vulnerability identification & risk assessment.",assessor-authored,CSF 2.0,false,2.0
-SPE 1.1,62443-2-1,GV.OC-01,related,"Establishing a governed security program aligns with CSF organizational-context governance.",ISAGCA,CSF 2.0,false,2.0
+source_id,source_framework,target_id,target_framework,relationship,rationale,source,source_doc_version,bridged_from_1_1,target_doc_version
+PR.AA-01,CSF,AC-2,SP800-53,subset_of,"CSF identity & credential management is realized by the broader 800-53 account-management control.",OLIR,CSF 1.1,true,Rev 5
+PR.AA-01,CSF,IA-2,SP800-53,intersects_with,"Authenticating users overlaps the CSF outcome of managing identities and credentials.",CSF-2.0-informative-reference,CSF 2.0,false,Rev 5
+PR.IR-01,CSF,SC-7,SP800-53,subset_of,"CSF protection of networks from unauthorized access is implemented via 800-53 boundary protection / segmentation.",OLIR,CSF 2.0,false,Rev 5
+PR.IR-01,CSF,AC-4,SP800-53,intersects_with,"Protecting infrastructure resilience overlaps controlling information flows across zone/conduit boundaries.",CSF-2.0-informative-reference,CSF 2.0,false,Rev 5
+ID.AM-03,CSF,CA-3,SP800-53,intersects_with,"CSF cataloging of network data flows overlaps 800-53 documentation of system interconnections and information exchange.",CSF-2.0-informative-reference,CSF 2.0,false,Rev 5
+DE.CM-01,CSF,SI-4,SP800-53,subset_of,"CSF continuous network monitoring is realized by 800-53 system monitoring.",OLIR,CSF 2.0,false,Rev 5
+ID.RA-01,CSF,RA-5,SP800-53,intersects_with,"CSF vulnerability identification overlaps 800-53 vulnerability monitoring and scanning.",OLIR,CSF 2.0,false,Rev 5
+GV.OC-01,CSF,PM-9,SP800-53,intersects_with,"CSF organizational-context governance informs the 800-53 organization-wide risk management strategy.",assessor-authored,CSF 2.0,false,Rev 5
