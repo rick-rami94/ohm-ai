@@ -1,6 +1,6 @@
 {
   "evidence_subtype": "interview_notes",
-  "engine": "pymupdf",
+  "engine": "pypdf",
   "text": "Interview with the plant OT lead on 2026-06-05. Discussed segmentation between the corporate and control networks. The HMI workstations are domain-joined and patched quarterly. Vendor remote access uses a shared jump host.\nNo formal incident response runbook exists for the OT environment. Backups of PLC logic are taken manually and stored on a USB drive.",
   "blocks": [
     {

@@ -16,6 +16,7 @@ from ohm_ai.evidence.model import DocumentEvidence, EvidenceItem
 from ohm_ai.evidence.parsers import documents as documents_mod
 from ohm_ai.evidence.parsers.documents import (
     DoclingUnavailableError,
+    PyMuPDFUnavailableError,
     decide_engine,
     extract_text_fast,
     parse_document,
@@ -43,10 +44,10 @@ def test_clean_pdf_blocks_match_golden():
     assert payload.text == expected["text"]
 
 
-def test_clean_pdf_uses_pymupdf_engine():
-    """The clean PDF takes the PyMuPDF fast path; Provenance records the engine."""
+def test_clean_pdf_uses_pypdf_engine():
+    """The clean PDF takes the default pypdf fast path; Provenance records the engine."""
     items = parse_document(NOTES_PDF, "eng-A", "interview_notes")
-    assert all(item.provenance.parser == "pymupdf" for item in items)
+    assert all(item.provenance.parser == "pypdf" for item in items)
     assert all(item.provenance.extraction_confidence == 1.0 for item in items)
 
 
@@ -86,10 +87,10 @@ def test_decide_engine_falls_back_on_low_text():
     assert decide_engine(pages) == "docling"
 
 
-def test_decide_engine_keeps_pymupdf_on_clean_text():
-    """The heuristic keeps the fast path for a clean text PDF."""
+def test_decide_engine_keeps_pypdf_on_clean_text():
+    """The heuristic keeps the default fast path for a clean text PDF."""
     pages = extract_text_fast(NOTES_PDF)
-    assert decide_engine(pages) == "pymupdf"
+    assert decide_engine(pages) == "pypdf"
 
 
 def test_fallback_selected_for_structured_doc(monkeypatch):
@@ -119,6 +120,21 @@ def test_docling_unavailable_raises_clear_error():
             parse_document(POLICY_PDF, "eng-A", "policy", force_engine="docling")
     else:  # pragma: no cover - only when the optional extra is installed
         pytest.skip("docling installed; clear-error path not exercised")
+
+
+def test_pymupdf_engine_is_opt_in_and_errors_when_absent():
+    """force_engine='pymupdf' raises an actionable error when the AGPL [pymupdf] extra is absent.
+
+    The MIT core defaults to pypdf and never imports AGPL code; PyMuPDF is opt-in only.
+    """
+    try:
+        import fitz  # noqa: F401
+    except ImportError:
+        with pytest.raises(PyMuPDFUnavailableError, match=r"\[pymupdf\] extra|--extra pymupdf"):
+            parse_document(NOTES_PDF, "eng-A", "interview_notes", force_engine="pymupdf")
+    else:  # pragma: no cover - only when the optional extra is installed
+        items = parse_document(NOTES_PDF, "eng-A", "interview_notes", force_engine="pymupdf")
+        assert all(item.provenance.parser == "pymupdf" for item in items)
 
 
 @pytest.mark.parametrize("subtype", ["interview_notes", "policy", "prior_assessment"])

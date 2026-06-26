@@ -1,0 +1,38 @@
+Ohm AI
+Copyright (c) 2026 Rick Ramirez
+
+This product is licensed under the MIT License (see LICENSE).
+
+------------------------------------------------------------------------------
+Licensing boundary for optional dependencies
+------------------------------------------------------------------------------
+
+The MIT-licensed core of Ohm AI depends only on permissively-licensed packages.
+The default PDF text-extraction engine is **pypdf** (BSD-3-Clause), which ships
+in the core install.
+
+Some optional extras pull in more restrictively-licensed components. Installing
+an extra brings that component (and its license obligations) into YOUR
+environment; it is not redistributed as part of this project.
+
+  - ohm-ai[pymupdf]  -> PyMuPDF / pymupdf (AGPL-3.0)
+        An optional higher-fidelity PDF text engine, selected explicitly via
+        force_engine="pymupdf". The core never imports it; it is loaded lazily
+        only when selected. Not required — the default pypdf engine handles
+        clean text PDFs.
+
+  - ohm-ai[docs]     -> Docling + PyTorch (permissive, but heavy ML stack)
+  - ohm-ai[ocr]      -> RapidOCR / onnxruntime (Apache-2.0)
+
+If you require an all-permissive dependency footprint, install the core without
+extras (the default).
+
+------------------------------------------------------------------------------
+Standards content
+------------------------------------------------------------------------------
+
+The bundled standards catalog is derived from U.S. Government public-domain NIST
+publications (NIST CSF 2.0, SP 800-53 Rev 5, SP 800-82 Rev 3, SP 800-30) and the
+public-domain NIST OLIR mappings. Requirement "rubric" text is authored
+paraphrase; each record cites its public NIST source. No third-party copyrighted
+standards text is redistributed. See .planning/decisions/ADR-001-nist-rebase.md.
