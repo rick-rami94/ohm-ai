@@ -29,7 +29,9 @@ models/
 # Test / tooling
 .pytest_cache/
 .ruff_cache/
+.mypy_cache/
 .coverage
+coverage.xml
 htmlcov/
 
 # OS / editor
