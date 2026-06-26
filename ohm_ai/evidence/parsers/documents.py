@@ -5,15 +5,20 @@ prior assessments) into one ``DocumentEvidence`` payload discriminated by
 ``evidence_subtype``. The three document evidence types share ONE extraction path; they
 differ only by the subtype label carried through to the payload.
 
-Two engines, one seam:
+Three engines, one seam:
 
-* **PyMuPDF (``fitz``) — the fast path.** Clean, text-based PDFs (~0.01s/page). Default.
+* **pypdf — the fast path (default).** Clean, text-based PDFs. BSD-licensed and pure-Python,
+  so it ships in the MIT-licensed core and installs everywhere. Satisfies the EVID-03/06/07
+  acceptance (normalized text + page/paragraph spans from clean PDFs).
+* **PyMuPDF (``fitz``) — optional high-fidelity engine.** Faster + higher-fidelity on some
+  PDFs, but AGPL-3.0, so it is NOT a core dependency: install the ``[pymupdf]`` extra and
+  select it via ``force_engine="pymupdf"``. Imported LAZILY (raising a clear "install the
+  [pymupdf] extra" message when unavailable) so the core never imports AGPL code.
 * **Docling — the structured/scanned fallback.** Tables, multi-column reading order, and
   scanned pages are hard ("Don't Hand-Roll") — defer to the ML pipeline. Docling pulls
   ``torch`` and has NO wheel for this environment (Python 3.14 + macOS x86_64), so it is an
   OPTIONAL ``[docs]`` extra: imported LAZILY inside ``_docling_extract`` and raising a clear
-  "install the [docs] extra" message when unavailable. The PyMuPDF path alone satisfies the
-  EVID-03/06/07 acceptance (normalized text + page/paragraph spans from clean PDFs).
+  "install the [docs] extra" message when unavailable.
 
 The engine choice is a testable SEAM (``decide_engine`` / ``force_engine``) so the Docling
 fallback can be asserted as SELECTED without a live model download in CI.
@@ -36,7 +41,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Literal
 
-import fitz  # PyMuPDF — AGPL-3.0; acceptable for internal, non-distributed use (CLAUDE.md)
+from pypdf import PdfReader
 
 from ohm_ai.evidence.model import (
     DocumentEvidence,
@@ -49,7 +54,7 @@ from ohm_ai.evidence.registry import register_parser
 PARSER_VERSION = "documents-v1"
 
 EvidenceSubtype = Literal["interview_notes", "policy", "prior_assessment"]
-Engine = Literal["pymupdf", "docling"]
+Engine = Literal["pypdf", "pymupdf", "docling"]
 
 # Below this many extracted characters per page (on average) we treat the PyMuPDF pass as
 # "little/no text" — likely a scanned or structure-heavy doc — and fall back to Docling.
@@ -58,6 +63,10 @@ _MIN_CHARS_PER_PAGE = 16
 
 class DoclingUnavailableError(RuntimeError):
     """Raised when the Docling fallback is selected but the ``[docs]`` extra is not installed."""
+
+
+class PyMuPDFUnavailableError(RuntimeError):
+    """Raised when the PyMuPDF engine is selected but the ``[pymupdf]`` extra is not installed."""
 
 
 # ---- block + page model -------------------------------------------------------------------
@@ -78,7 +87,30 @@ def _split_paragraphs(page_text: str) -> list[str]:
 
 
 def extract_text_fast(path: Path) -> list[str]:
-    """PyMuPDF fast path: return per-page extracted text (index 0 == page 1)."""
+    """pypdf fast path (default engine): return per-page extracted text (index 0 == page 1).
+
+    Pure-Python + BSD-licensed, so it ships in the MIT core. Used both as the default
+    extractor and as the cheap first pass that feeds ``decide_engine``.
+    """
+    reader = PdfReader(str(path))
+    return [(page.extract_text() or "") for page in reader.pages]
+
+
+def extract_text_pymupdf(path: Path) -> list[str]:
+    """Optional PyMuPDF engine: per-page text via ``fitz`` (the ``[pymupdf]`` AGPL extra).
+
+    Imported LAZILY so the core never imports AGPL code; raises an actionable error when the
+    ``[pymupdf]`` extra is not installed (the caller surfaces it; we never silently degrade).
+    """
+    try:
+        import fitz  # PyMuPDF — AGPL-3.0; only loaded when explicitly selected
+    except ImportError as exc:  # pragma: no cover - exercised only without the [pymupdf] extra
+        raise PyMuPDFUnavailableError(
+            "The PyMuPDF engine was selected but PyMuPDF is not installed. It is an optional, "
+            "AGPL-3.0 extra: install it with `uv sync --extra pymupdf`. The default pypdf "
+            "engine needs no extra and handles clean text PDFs."
+        ) from exc
+
     pages: list[str] = []
     with fitz.open(path) as doc:
         for page in doc:
@@ -166,7 +198,7 @@ def decide_engine(pages: list[str]) -> Engine:
     total_chars = sum(len(p.strip()) for p in pages)
     if total_chars < _MIN_CHARS_PER_PAGE * len(pages):
         return "docling"
-    return "pymupdf"
+    return "pypdf"
 
 
 # ---- the public entrypoint ----------------------------------------------------------------
@@ -234,14 +266,16 @@ def parse_document(
 
     if engine == "docling":
         blocks = extract_structured(path)
-    else:
+    elif engine == "pymupdf":
+        blocks = _blocks_from_pages(extract_text_pymupdf(path))
+    else:  # pypdf (default)
         blocks = _blocks_from_pages(pages)
 
     payload, offsets = _build_document_evidence(blocks, evidence_subtype)
     source_file_id = _source_file_id(path)
     extracted_at = datetime.now(UTC)
-    # Deterministic parser == high confidence; Docling/OCR is heuristic, so flag it lower.
-    confidence = 1.0 if engine == "pymupdf" else 0.85
+    # Deterministic text engines (pypdf/PyMuPDF) == high confidence; Docling/OCR is heuristic.
+    confidence = 0.85 if engine == "docling" else 1.0
 
     items: list[EvidenceItem] = []
     for i, block in enumerate(blocks):
