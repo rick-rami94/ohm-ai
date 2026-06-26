@@ -56,6 +56,12 @@ metrics:
 
 # Phase 1 Plan 01: Standards-as-Data Crosswalk Foundation (Walking Skeleton) Summary
 
+> **⚠️ PARTLY SUPERSEDED by ADR-001 (NIST re-base, 2026-06-25).** The vertical spine (seeds →
+> validation → CSF allow-list gate → SQLite build → catalog query → crosswalk resolver) carries
+> over, but the 62443-specific model fields and the `to_62443` / 62443↔CSF crosswalk API were
+> retired/generalized to NIST (CSF 2.0 ↔ 800-53). See `.planning/decisions/ADR-001-nist-rebase.md`
+> and plan 01-05.
+
 Stood up the thin-but-complete `ohm_ai/standards/` vertical spine — seed files → Pydantic validation → load-time CSF allow-list gate → deterministic SQLite build → catalog query API → bidirectional crosswalk resolver — proven end-to-end on a tiny fixture set with a green 24-test Wave 0 suite, no LLM and no network at runtime.
 
 ## What Was Built

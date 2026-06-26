@@ -3,7 +3,7 @@
 
 **Ohm AI**
 
-Ohm AI is a local-first, multi-agent OT/ICS cybersecurity assessment tool. It ingests site evidence (network diagrams, asset inventories, interview notes, firewall/ACL configs, vulnerability scan exports, policies & procedures, and prior assessments), evaluates it against IEC 62443 (parts 3-2, 3-3, 2-1) and NIST CSF 2.0, and produces conformance/maturity scores, a full assessment report, and a prioritized remediation roadmap. It is a working tool for an OT cybersecurity consulting practice — the assessor's analytical engine, not a client-facing SaaS.
+Ohm AI is a local-first, multi-agent OT/ICS cybersecurity assessment tool. It ingests site evidence (network diagrams, asset inventories, interview notes, firewall/ACL configs, vulnerability scan exports, policies & procedures, and prior assessments), evaluates it against NIST standards (CSF 2.0 + SP 800-53 Rev 5 controls with the SP 800-82 Rev 3 OT overlay, informed by SP 800-30 risk methodology), and produces conformance/maturity scores, a full assessment report, and a prioritized remediation roadmap. The standards basis is NIST public-domain only (see `.planning/decisions/ADR-001-nist-rebase.md`), so the tool is freely publishable as open source while remaining a working engine for an OT cybersecurity consulting practice. (Re-based from IEC 62443 — do not re-introduce 62443 control content into the catalog.)
 
 **Core Value:** Turn a pile of raw OT site evidence into a defensible, standards-mapped assessment (scores → report → remediation roadmap) **without any client data leaving the assessor's machine.**
 
@@ -48,8 +48,8 @@ Ohm AI is a local-first, multi-agent OT/ICS cybersecurity assessment tool. It in
 |---------|---------|---------|-------------|
 | **PyMuPDF** | 1.27.x | Fast text/layout extraction | Fast path for clean, text-based PDFs where Docling's ML pipeline is overkill (~0.01s/page). Note **AGPL license** — fine for an internal consulting tool you don't distribute, but flag it if you ever ship binaries. |
 | **sentence-transformers** | 5.5.x | Run embeddings + rerankers locally | Hosts bge-m3, Qwen3-Embedding, and bge-reranker-v2-m3 with a clean Python API. The retrieval workhorse. |
-| **bge-reranker-v2-m3** | latest | Cross-encoder reranking | Always-on in this project. Rerankers give 15–40% precision lift over embeddings alone and measurably boost faithfulness — directly reduces mis-citation of the wrong 62443 clause. 278M params, cheap on CPU/GPU. |
-| **chunking: custom + Docling structure** | — | Standards-aware chunking | Standards docs are hierarchical (clause → sub-requirement → SL level). Chunk on **structural boundaries (requirement IDs), not fixed token windows**, and store the clause ID (e.g. "SR 1.1", "CR 2.1") as metadata for exact-citation retrieval. |
+| **bge-reranker-v2-m3** | latest | Cross-encoder reranking | Always-on in this project. Rerankers give 15–40% precision lift over embeddings alone and measurably boost faithfulness — directly reduces mis-citation of the wrong control. 278M params, cheap on CPU/GPU. |
+| **chunking: custom + Docling structure** | — | Standards-aware chunking | Standards docs are hierarchical (function → category → subcategory; control → enhancement). Chunk on **structural boundaries (control/subcategory IDs), not fixed token windows**, and store the control ID (e.g. "PR.IR-01", "SC-7") as metadata for exact-citation retrieval. |
 | **ciscoconfparse2** | latest | Firewall/ACL/router config parsing | Purpose-built hierarchical parser for IOS-style configs; far more reliable than regex for ACL/zone analysis. Supplement with vendor-specific parsing for non-Cisco. |
 | **pandas** + **openpyxl** | latest | Spreadsheet/CSV asset inventories | Normalize asset inventories and CSV exports into structured records before feeding agents. |
 | **lxml / built-in xml** | stdlib/latest | Nessus / Tenable.ot / scanner XML exports | Nessus `.nessus` files are XML; Claroty/Dragos/Tenable.ot exports are typically CSV/XML/JSON — parse structurally, never via LLM, to preserve fidelity. **Use `defusedxml` for all untrusted XML** (XXE / billion-laughs protection on client-supplied files). |
@@ -86,7 +86,7 @@ Ohm AI is a local-first, multi-agent OT/ICS cybersecurity assessment tool. It in
 - On Apple Silicon, **MLX** is ~30–50% faster than Ollama/llama.cpp for the same model. v1 should ship on Ollama for portability; document MLX (via `mlx-lm`, or LM Studio's MLX backend) as a Mac-specific speed upgrade.
 ## Model Notes (citation grounding)
 - **Command R 35B** is notable as one of the few local models with **built-in inline citation grounding** (returns source references rather than hallucinating them). Worth A/B testing for the report/citation agent specifically, even if Qwen/Llama remain the primary reasoners. (MEDIUM confidence — verify current behavior.)
-- For OT/ICS terminology (Modbus, DNP3, Purdue levels) no model is domain-tuned out of the box; rely on RAG over the standards + a domain glossary in the system prompt rather than expecting the model to know 62443 clause numbers.
+- For OT/ICS terminology (Modbus, DNP3, Purdue levels) no model is domain-tuned out of the box; rely on RAG over the standards + a domain glossary in the system prompt rather than expecting the model to know NIST 800-53 / CSF control IDs.
 ## Alternatives Considered
 | Recommended | Alternative | When to Use Alternative |
 |-------------|-------------|-------------------------|
