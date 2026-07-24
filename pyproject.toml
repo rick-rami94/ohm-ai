@@ -7,12 +7,12 @@ requires-python = ">=3.14"
 # All pinned to the versions verified in 02-RESEARCH Standard Stack. These all have
 # Python 3.14 / macOS x86_64 wheels (pymupdf abi3, pandas/lxml cp314, rest pure-Python).
 dependencies = [
-    "pypdf>=6.13.3,<7",
+    "pypdf>=6.14.2,<7",
     "ciscoconfparse2==0.9.18",
-    "pandas==3.0.3",
+    "pandas==3.0.5",
     "openpyxl==3.1.5",
     "lxml==6.1.1",
-    "sqlmodel==0.0.38",
+    "sqlmodel==0.0.39",
     "pydantic==2.13.4",
     "defusedxml==0.7.1",
     "python-dateutil==2.9.0.post0",
@@ -29,14 +29,14 @@ ohm-standards = "ohm_ai.standards.build:main"
 # `ohm-ai[pymupdf]` to opt into the PyMuPDF engine (force_engine="pymupdf"); doing so brings
 # AGPL components into your environment. See NOTICE for the licensing boundary.
 pymupdf = [
-    "pymupdf==1.27.2.3",
+    "pymupdf==1.28.0",
 ]
 # Heavy ML document parser for the EVID-03/06/07 document slice (Wave-1, not the keystone).
 # docling pulls torch==2.12.0, which has NO wheel for Python 3.14 + macOS x86_64
 # (torch dropped Intel-Mac wheels). Kept optional so the deterministic core installs
 # everywhere; the document slice installs `ohm-ai[docs]` on a supported platform.
 docs = [
-    "docling==2.97.0",
+    "docling==2.115.0",
 ]
 # OCR engine for EVID-08 diagram label extraction (Wave-1 slice, not the keystone).
 # rapidocr-onnxruntime pulls onnxruntime, which has NO wheel for Python 3.14 + macOS
